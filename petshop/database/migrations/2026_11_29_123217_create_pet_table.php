@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pet', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('specie');
+            $table->string('species');
             $table->string('race');
             $table->foreignId('client')->nullable()->index();
             $table->timestamps();
