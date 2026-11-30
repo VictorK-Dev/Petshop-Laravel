@@ -16,7 +16,11 @@ return new class extends Migration
             $table->string('name');
             $table->string('species');
             $table->string('race');
-            $table->foreignId('client')->nullable()->index();
+            $table->string('size');
+            $table->string('age');
+            $table->string('sex');
+            $table->float('weight',2)->default(0.00);
+            $table->foreignId('client_id')->nullable()->index()->constrained('client') ;
             $table->timestamps();
         });
     }
