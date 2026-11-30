@@ -1,0 +1,66 @@
+/* Distribuição e alinhamento dos cinco cards */
+.species-grid.species-grid--icons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.species-grid--icons .species-card {
+    grid-column: auto;
+    min-width: 0;
+    align-content: center;
+    padding: clamp(14px, 2vw, 22px) 8px;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Ícones vetoriais sem fundo circular, com escala uniforme */
+.species-grid--icons .species-card .species-icon {
+    width: clamp(40px, 4vw, 56px);
+    height: clamp(40px, 4vw, 56px);
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0;
+    display: none;
+}
+
+.species-grid--icons .species-card .species-icon--brand {
+    width: clamp(46px, 4.5vw, 64px);
+    height: clamp(46px, 4.5vw, 64px);
+    margin-block: -4px;
+}
+
+/* Variante de cada ícone conforme o tema efetivo do site */
+:root:not([data-theme="dark"]) .species-grid--icons .species-icon--light,
+:root[data-theme="dark"] .species-grid--icons .species-icon--dark {
+    display: block;
+}
+
+/* Tablet: três cards acima e dois centralizados abaixo */
+@media (max-width: 850px) {
+    .species-grid.species-grid--icons {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .species-grid--icons .species-card {
+        grid-column: span 2;
+    }
+    .species-grid--icons .species-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+    .species-grid--icons .species-card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+}
+
+/* Celular: duas colunas, com o último card centralizado */
+@media (max-width: 540px) {
+    .species-grid.species-grid--icons {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .species-grid--icons .species-card:nth-child(4) {
+        grid-column: span 2;
+    }
+    .species-grid--icons .species-card:nth-child(5) {
+        grid-column: 2 / span 2;
+    }
+}

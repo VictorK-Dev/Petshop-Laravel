@@ -7,13 +7,13 @@
 <title>
    Serviços | PetSpace
   </title>
-<link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
-<script src="js/theme.js">
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="../js/theme.js">
 </script>
-<link href="css/tokens.css" rel="stylesheet"/>
-<link href="css/base.css" rel="stylesheet"/>
-<link href="css/layout.css" rel="stylesheet"/>
-<link href="css/pages.css" rel="stylesheet"/>
+<link href="../css/tokens.css" rel="stylesheet"/>
+<link href="../css/base.css" rel="stylesheet"/>
+<link href="../css/layout.css" rel="stylesheet"/>
+<link href="../css/pages.css" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" href="#main">
@@ -23,8 +23,8 @@
 <header class="site-header">
 <div class="container header-main">
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <form action="{{ route('produtos')}}" class="search-box" method="get" role="search">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
@@ -67,7 +67,7 @@
        </option>
 </select>
 </label>
-<a aria-label="Minha conta" class="button secondary account-link" href="auth/login.html">
+<a aria-label="Minha conta" class="button secondary account-link" href="{{ route('login')}}">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
 <circle cx="12" cy="8" r="3.5">
 </circle>
@@ -115,7 +115,7 @@
 </div>
 <div class="grid">
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/banho.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/banho.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Banho
@@ -137,13 +137,13 @@
          R$ 30,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=1">
+<a class="button primary full" href="{{ route('login')}}?servico=1">
         Agendar serviço
        </a>
 </div>
 </article>
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/tosa.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/tosa.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Tosa
@@ -165,13 +165,13 @@
          R$ 40,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=2">
+<a class="button primary full" href="{{ route('login')}}?servico=2">
         Agendar serviço
        </a>
 </div>
 </article>
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/banho-tosa.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/banho-tosa.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Banho e tosa
@@ -193,13 +193,13 @@
          R$ 70,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=3">
+<a class="button primary full" href="{{ route('login')}}?servico=3">
         Agendar serviço
        </a>
 </div>
 </article>
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/consulta.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/consulta.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Consulta veterinária
@@ -221,7 +221,7 @@
          R$ 100,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=4">
+<a class="button primary full" href="{{ route('login')}}?servico=4">
         Agendar serviço
        </a>
 </div>
@@ -274,8 +274,8 @@
 <div class="footer-main">
 <div>
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <p class="small muted">
        Um universo de cuidado para seu pet.
@@ -321,7 +321,7 @@
     </button>
 </div>
 </dialog>
-<script defer="" src="js/main.js">
+<script defer="" src="../js/main.js">
 </script>
 </body>
 </html>

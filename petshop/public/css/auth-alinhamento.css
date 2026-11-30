@@ -1,0 +1,46 @@
+/* Grade e dimensões dos cards de autenticação */
+.auth-balanced {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(20px, 3vw, 32px);
+}
+.auth-balanced > .auth-art,
+.auth-balanced > .auth-card {
+    width: 100%; max-width: none; min-width: 0;
+    align-self: stretch; border-radius: var(--radius);
+    padding: clamp(20px, 2.6vw, 36px); margin: 0;
+}
+/* Identidade visual institucional: logo vertical e slogan */
+.auth-balanced > .auth-art--brand {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 24px; text-align: center;
+    border: 1px solid var(--line);
+}
+.auth-brand-mark { width: min(100%, clamp(205px, 24vw, 340px)); }
+.auth-balanced .auth-brand-logo {
+    width: 100%; height: auto; aspect-ratio: auto;
+    max-height: none; object-fit: contain; border-radius: 0;
+}
+:root .auth-balanced .auth-brand-logo { display: none; }
+:root:not([data-theme="dark"]) .auth-balanced .auth-brand-logo.logo-light,
+:root[data-theme="dark"] .auth-balanced .auth-brand-logo.logo-dark { display: block; }
+.auth-brand-slogan { font: 700 clamp(1.125rem, 1.8vw, 1.55rem)/1.35 var(--heading); color: var(--ink); max-width: 29ch; text-wrap: balance; }
+/* Organização dos formulários */
+.auth-balanced > .auth-card { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.auth-balanced .auth-card > .brand { align-self: flex-start; }
+.auth-balanced .auth-card .page-heading { margin: 0; }
+.auth-balanced .auth-fields { min-width: 0; gap: 12px; }
+.auth-balanced .auth-fields .form-actions { padding-top: 4px; }
+.auth-balanced .auth-fields .form-actions > .button { width: 100%; }
+.auth-balanced .auth-card > .preview-note { margin-top: auto; }
+/* Controle de visibilidade da senha */
+.password-toggle { min-width: 48px; padding-inline: 12px; }
+.password-toggle .icon { width: 22px; height: 22px; }
+/* Formulário primeiro em telas pequenas */
+@media (max-width: 900px) {
+    .auth-balanced { grid-template-columns: minmax(0,1fr); max-width: 600px; gap: 20px; padding: 16px 16px 32px; }
+    .auth-balanced > .auth-card { order: -1; }
+    .auth-balanced > .auth-art, .auth-balanced > .auth-card { padding: clamp(16px,4vw,24px); }
+    .auth-balanced > .auth-art--brand { min-height: 250px; }
+    .auth-brand-mark { width: min(100%, 205px); }
+}
