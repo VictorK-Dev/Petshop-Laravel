@@ -7,13 +7,13 @@
 <title>
    Produtos | PetSpace
   </title>
-<link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
-<script src="js/theme.js">
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="../js/theme.js">
 </script>
-<link href="css/tokens.css" rel="stylesheet"/>
-<link href="css/base.css" rel="stylesheet"/>
-<link href="css/layout.css" rel="stylesheet"/>
-<link href="css/pages.css" rel="stylesheet"/>
+<link href="../css/tokens.css" rel="stylesheet"/>
+<link href="../css/base.css" rel="stylesheet"/>
+<link href="../css/layout.css" rel="stylesheet"/>
+<link href="../css/pages.css" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" href="#main">
@@ -23,8 +23,8 @@
 <header class="site-header">
 <div class="container header-main">
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <form action="{{ route('produtos')}}" class="search-box" method="get" role="search">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
@@ -67,7 +67,7 @@
        </option>
 </select>
 </label>
-<a aria-label="Minha conta" class="button secondary account-link" href="auth/login.html">
+<a aria-label="Minha conta" class="button secondary account-link" href="{{ route('login')}}">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
 <circle cx="12" cy="8" r="3.5">
 </circle>
@@ -288,7 +288,7 @@
 </div>
 <div class="product-grid" id="product-grid">
 <article class="product-card" data-brand="5" data-category="1" data-id="1" data-name="GoldeN Formula Adultos" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="GoldeN Formula Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/GoldenN.jpg" width="400"/>
+<img alt="GoldeN Formula Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/GoldenN.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Golden · Alimentação
@@ -316,7 +316,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="4" data-category="1" data-id="2" data-name="Whiskas Sachê Adultos" data-product="" data-species="gato" data-store="Petz">
-<img alt="Whiskas Sachê Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Whiskas%20Sach%C3%AA.jpg" width="400"/>
+<img alt="Whiskas Sachê Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Whiskas%20Sach%C3%AA.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Whiskas · Alimentação
@@ -344,7 +344,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="1" data-category="1" data-id="3" data-name="Royal Canin Mini Adult" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Royal Canin Mini Adult" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Royal%20Canin%20Mini%20Adult.jpg" width="400"/>
+<img alt="Royal Canin Mini Adult" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Royal%20Canin%20Mini%20Adult.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Royal Canin · Alimentação
@@ -369,7 +369,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="7" data-category="4" data-id="4" data-name="Chalesco Bola de Pelúcia" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Chalesco Bola de Pelúcia" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Chalesco%20Pel%C3%BAcia%20Bola.jpg" width="400"/>
+<img alt="Chalesco Bola de Pelúcia" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Chalesco%20Pel%C3%BAcia%20Bola.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Chalesco · Brinquedos
@@ -397,7 +397,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="8" data-category="5" data-id="5" data-name="Coleira Zee.Dog Sand" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Coleira Zee.Dog Sand" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Coleira%20Zee.Dog%20Sand.jpg" width="400"/>
+<img alt="Coleira Zee.Dog Sand" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Coleira%20Zee.Dog%20Sand.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Zee.Dog · Acessórios
@@ -425,7 +425,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="6" data-category="1" data-id="6" data-name="Friskies Sachê Adultos" data-product="" data-species="gato" data-store="Petz">
-<img alt="Friskies Sachê Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Purina%20Friskies%20Sach%C3%AA.jpg" width="400"/>
+<img alt="Friskies Sachê Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Purina%20Friskies%20Sach%C3%AA.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Purina · Alimentação
@@ -453,7 +453,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="1" data-category="1" data-id="7" data-name="Royal Canin Mini Adult 8+" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Royal Canin Mini Adult 8+" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Royal%20Canin%20Mini%20Adult%208%2B.jpg" width="400"/>
+<img alt="Royal Canin Mini Adult 8+" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Royal%20Canin%20Mini%20Adult%208%2B.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Royal Canin · Alimentação
@@ -478,7 +478,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="8" data-category="5" data-id="8" data-name="Coleira Zee.Dog Gotham" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Coleira Zee.Dog Gotham" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Coleira%20Zee.Dog%20Gotham.jpg" width="400"/>
+<img alt="Coleira Zee.Dog Gotham" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Coleira%20Zee.Dog%20Gotham.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Zee.Dog · Acessórios
@@ -506,7 +506,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="1" data-category="1" data-id="9" data-name="Royal Canin Sachê Mini Adult" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Royal Canin Sachê Mini Adult" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Royal%20Canin%20Sach%C3%AA.jpg" width="400"/>
+<img alt="Royal Canin Sachê Mini Adult" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Royal%20Canin%20Sach%C3%AA.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Royal Canin · Alimentação
@@ -534,7 +534,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="6" data-category="1" data-id="10" data-name="Friskies Delícias da Granja" data-product="" data-species="gato" data-store="Petz">
-<img alt="Friskies Delícias da Granja" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Purina%20Friskies.jpg" width="400"/>
+<img alt="Friskies Delícias da Granja" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Purina%20Friskies.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
           Purina · Alimentação
@@ -591,8 +591,8 @@
 <div class="footer-main">
 <div>
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <p class="small muted">
        Um universo de cuidado para seu pet.
@@ -638,9 +638,9 @@
     </button>
 </div>
 </dialog>
-<script defer="" src="js/main.js">
+<script defer="" src="../js/main.js">
 </script>
-<script defer="" src="js/catalog.js">
+<script defer="" src="../js/catalog.js">
 </script>
 </body>
 </html>

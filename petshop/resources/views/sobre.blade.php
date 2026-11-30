@@ -7,14 +7,14 @@
 <title>
    Sobre nós | PetSpace
   </title>
-<link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
-<script src="js/theme.js">
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="../js/theme.js">
 </script>
-<link href="css/tokens.css" rel="stylesheet"/>
-<link href="css/base.css" rel="stylesheet"/>
-<link href="css/layout.css" rel="stylesheet"/>
-<link href="css/pages.css" rel="stylesheet"/>
-<link href="css/sobre-marca.css" rel="stylesheet"/>
+<link href="../css/tokens.css" rel="stylesheet"/>
+<link href="../css/base.css" rel="stylesheet"/>
+<link href="../css/layout.css" rel="stylesheet"/>
+<link href="../css/pages.css" rel="stylesheet"/>
+<link href="../css/sobre-marca.css" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" href="#main">
@@ -24,8 +24,8 @@
 <header class="site-header">
 <div class="container header-main">
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <form action="{{ route('produtos')}}" class="search-box" method="get" role="search">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
@@ -68,7 +68,7 @@
        </option>
 </select>
 </label>
-<a aria-label="Minha conta" class="button secondary account-link" href="auth/login.html">
+<a aria-label="Minha conta" class="button secondary account-link" href="{{ route('login')}}">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
 <circle cx="12" cy="8" r="3.5">
 </circle>
@@ -118,7 +118,7 @@
        Um projeto acadêmico que une tecnologia, praticidade e bem-estar animal.
       </p>
 </div>
-<img alt="" class="hero-art" fetchpriority="high" height="500" src="assets/images/fotos/hero.jpg" width="800"/>
+<img alt="" class="hero-art" fetchpriority="high" height="500" src="../assets/images/fotos/hero.jpg" width="800"/>
 </div>
 </section>
 <!-- Nossa proposta e identidade visual -->
@@ -137,8 +137,8 @@
 </div>
 <div class="proposal-brand">
 <div aria-label="PetSpace" class="proposal-brand__mark" role="img">
-<img alt="" class="proposal-brand__logo logo-light" height="157" src="assets/logos/petspace-vertical-claro.svg" width="203"/>
-<img alt="" class="proposal-brand__logo logo-dark" height="157" src="assets/logos/petspace-vertical-escuro.svg" width="203"/>
+<img alt="" class="proposal-brand__logo logo-light" height="157" src="../assets/logos/petspace-vertical-claro.svg" width="203"/>
+<img alt="" class="proposal-brand__logo logo-dark" height="157" src="../assets/logos/petspace-vertical-escuro.svg" width="203"/>
 </div>
 <p class="proposal-brand__slogan">Um universo de cuidado para seu pet.</p>
 </div>
@@ -280,7 +280,7 @@
 </div>
 </div>
 <div class="surface institution">
-<div class="institution-mark institution-mark--logo"><img alt="Logomarca oficial da UFVJM" decoding="async" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" src="assets/logos/Logo%20UFVJM.png"/><strong hidden="">UFVJM</strong><small>Identificação acadêmica</small><a href="https://portal.ufvjm.edu.br/dicom/central-de-conteudo/identidade-visual/marcas-ufvjm/padrao" rel="noopener noreferrer" target="_blank">Ver identidade visual</a></div>
+<div class="institution-mark institution-mark--logo"><img alt="Logomarca oficial da UFVJM" decoding="async" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" src="../assets/logos/Logo%20UFVJM.png"/><strong hidden="">UFVJM</strong><small>Identificação acadêmica</small><a href="https://portal.ufvjm.edu.br/dicom/central-de-conteudo/identidade-visual/marcas-ufvjm/padrao" rel="noopener noreferrer" target="_blank">Ver identidade visual</a></div>
 <dl class="data-list">
 <dt>
        Instituição
@@ -322,8 +322,8 @@
 <div class="footer-main">
 <div>
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <p class="small muted">
        Um universo de cuidado para seu pet.
@@ -369,7 +369,7 @@
     </button>
 </div>
 </dialog>
-<script defer="" src="js/main.js">
+<script defer="" src="../js/main.js">
 </script>
 </body>
 </html>
