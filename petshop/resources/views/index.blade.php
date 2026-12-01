@@ -7,14 +7,14 @@
 <title>
    Início | PetSpace
   </title>
-<link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
-<script src="js/theme.js">
+<link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="../js/theme.js">
 </script>
-<link href="css/tokens.css" rel="stylesheet"/>
-<link href="css/base.css" rel="stylesheet"/>
-<link href="css/layout.css" rel="stylesheet"/>
-<link href="css/pages.css" rel="stylesheet"/>
-<link href="css/home-especies.css" rel="stylesheet"/>
+<link href="../css/tokens.css" rel="stylesheet"/>
+<link href="../css/base.css" rel="stylesheet"/>
+<link href="../css/layout.css" rel="stylesheet"/>
+<link href="../css/pages.css" rel="stylesheet"/>
+<link href="../css/home-especies.css" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" href="#main">
@@ -24,8 +24,8 @@
 <header class="site-header">
 <div class="container header-main">
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <form action="{{ route('produtos')}}" class="search-box" method="get" role="search">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
@@ -68,7 +68,7 @@
        </option>
 </select>
 </label>
-<a aria-label="Minha conta" class="button secondary account-link" href="auth/login.html">
+<a aria-label="Minha conta" class="button secondary account-link" href="{{ route('login')}}">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
 <circle cx="12" cy="8" r="3.5">
 </circle>
@@ -134,7 +134,7 @@
        </a>
 </div>
 </div>
-<img alt="" class="hero-art" fetchpriority="high" height="500" src="assets/images/fotos/hero.jpg" width="800"/>
+<img alt="" class="hero-art" fetchpriority="high" height="500" src="../assets/images/fotos/hero.jpg" width="800"/>
 </div>
 </section>
 <section class="section container">
@@ -151,28 +151,28 @@
 <!-- Navegação do catálogo por espécie -->
 <div class="species-grid species-grid--icons">
 <a class="species-card" href="{{ route('produtos')}}?especie=cachorro">
-<img alt="" class="species-icon species-icon--light" height="56" src="assets/icons/especies/claro/cachorro.svg" width="56"/>
-<img alt="" class="species-icon species-icon--dark" height="56" src="assets/icons/especies/escuro/cachorro.svg" width="56"/>
+<img alt="" class="species-icon species-icon--light" height="56" src="../assets/icons/especies/claro/cachorro.svg" width="56"/>
+<img alt="" class="species-icon species-icon--dark" height="56" src="../assets/icons/especies/escuro/cachorro.svg" width="56"/>
 <span>Cachorros</span>
 </a>
 <a class="species-card" href="{{ route('produtos')}}?especie=gato">
-<img alt="" class="species-icon species-icon--light" height="56" src="assets/icons/especies/claro/gato.svg" width="56"/>
-<img alt="" class="species-icon species-icon--dark" height="56" src="assets/icons/especies/escuro/gato.svg" width="56"/>
+<img alt="" class="species-icon species-icon--light" height="56" src="../assets/icons/especies/claro/gato.svg" width="56"/>
+<img alt="" class="species-icon species-icon--dark" height="56" src="../assets/icons/especies/escuro/gato.svg" width="56"/>
 <span>Gatos</span>
 </a>
 <a class="species-card" href="{{ route('produtos')}}?especie=ave">
-<img alt="" class="species-icon species-icon--light" height="56" src="assets/icons/especies/claro/ave.svg" width="56"/>
-<img alt="" class="species-icon species-icon--dark" height="56" src="assets/icons/especies/escuro/ave.svg" width="56"/>
+<img alt="" class="species-icon species-icon--light" height="56" src="../assets/icons/especies/claro/ave.svg" width="56"/>
+<img alt="" class="species-icon species-icon--dark" height="56" src="../assets/icons/especies/escuro/ave.svg" width="56"/>
 <span>Aves</span>
 </a>
 <a class="species-card" href="{{ route('produtos')}}?especie=peixe">
-<img alt="" class="species-icon species-icon--light" height="56" src="assets/icons/especies/claro/peixe.svg" width="56"/>
-<img alt="" class="species-icon species-icon--dark" height="56" src="assets/icons/especies/escuro/peixe.svg" width="56"/>
+<img alt="" class="species-icon species-icon--light" height="56" src="../assets/icons/especies/claro/peixe.svg" width="56"/>
+<img alt="" class="species-icon species-icon--dark" height="56" src="../assets/icons/especies/escuro/peixe.svg" width="56"/>
 <span>Peixes</span>
 </a>
 <a class="species-card" href="{{ route('produtos')}}?especie=outros">
-<img alt="" class="species-icon species-icon--light species-icon--brand" height="56" src="assets/logos/petspace-simbolo-claro.svg" width="56"/>
-<img alt="" class="species-icon species-icon--dark species-icon--brand" height="56" src="assets/logos/petspace-simbolo-escuro.svg" width="56"/>
+<img alt="" class="species-icon species-icon--light species-icon--brand" height="56" src="../assets/logos/petspace-simbolo-claro.svg" width="56"/>
+<img alt="" class="species-icon species-icon--dark species-icon--brand" height="56" src="../assets/logos/petspace-simbolo-escuro.svg" width="56"/>
 <span>Outros</span>
 </a>
 </div>
@@ -197,7 +197,7 @@
 </div>
 <div class="product-grid">
 <article class="product-card" data-brand="5" data-category="1" data-id="1" data-name="GoldeN Formula Adultos" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="GoldeN Formula Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/GoldenN.jpg" width="400"/>
+<img alt="GoldeN Formula Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/GoldenN.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
         Golden · Alimentação
@@ -225,7 +225,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="4" data-category="1" data-id="2" data-name="Whiskas Sachê Adultos" data-product="" data-species="gato" data-store="Petz">
-<img alt="Whiskas Sachê Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Whiskas%20Sach%C3%AA.jpg" width="400"/>
+<img alt="Whiskas Sachê Adultos" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Whiskas%20Sach%C3%AA.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
         Whiskas · Alimentação
@@ -253,7 +253,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="1" data-category="1" data-id="3" data-name="Royal Canin Mini Adult" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Royal Canin Mini Adult" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Royal%20Canin%20Mini%20Adult.jpg" width="400"/>
+<img alt="Royal Canin Mini Adult" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Royal%20Canin%20Mini%20Adult.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
         Royal Canin · Alimentação
@@ -278,7 +278,7 @@
 </div>
 </article>
 <article class="product-card" data-brand="7" data-category="4" data-id="4" data-name="Chalesco Bola de Pelúcia" data-product="" data-species="cachorro" data-store="Petz">
-<img alt="Chalesco Bola de Pelúcia" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="assets/images/produtos/Chalesco%20Pel%C3%BAcia%20Bola.jpg" width="400"/>
+<img alt="Chalesco Bola de Pelúcia" class="product-image" height="280" loading="lazy" onerror="this.onerror=null;this.src='../assets/images/fotos/produto-pendente.jpg';this.alt='Foto do produto indisponível';this.closest('.product-card').querySelector('[data-image-pending]').hidden=false;" src="../assets/images/produtos/Chalesco%20Pel%C3%BAcia%20Bola.jpg" width="400"/>
 <div class="product-body">
 <span class="small muted">
         Chalesco · Brinquedos
@@ -327,7 +327,7 @@
 </div>
 <div class="grid">
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/banho.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/banho.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Banho
@@ -349,13 +349,13 @@
          R$ 30,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=1">
+<a class="button primary full" href="{{ route('login')}}?servico=1">
         Agendar serviço
        </a>
 </div>
 </article>
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/tosa.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/tosa.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Tosa
@@ -377,13 +377,13 @@
          R$ 40,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=2">
+<a class="button primary full" href="{{ route('login')}}?servico=2">
         Agendar serviço
        </a>
 </div>
 </article>
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/banho-tosa.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/banho-tosa.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Banho e tosa
@@ -405,13 +405,13 @@
          R$ 70,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=3">
+<a class="button primary full" href="{{ route('login')}}?servico=3">
         Agendar serviço
        </a>
 </div>
 </article>
 <article class="service-card">
-<img alt="" class="" height="280" loading="lazy" src="assets/images/fotos/consulta.jpg" width="400"/>
+<img alt="" class="" height="280" loading="lazy" src="../assets/images/fotos/consulta.jpg" width="400"/>
 <div class="service-body">
 <h3>
         Consulta veterinária
@@ -433,7 +433,7 @@
          R$ 100,00
         </span>
 </div>
-<a class="button primary full" href="auth/login.html?servico=4">
+<a class="button primary full" href="{{ route('login')}}?servico=4">
         Agendar serviço
        </a>
 </div>
@@ -500,8 +500,8 @@
 <div class="footer-main">
 <div>
 <a aria-label="PetSpace, início" class="brand" href="{{ route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="../assets/logos/petspace-horizontal-claro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="../assets/logos/petspace-horizontal-escuro.svg" width="180"/>
 </a>
 <p class="small muted">
        Um universo de cuidado para seu pet.
@@ -547,7 +547,7 @@
     </button>
 </div>
 </dialog>
-<script defer="" src="js/main.js">
+<script defer="" src="../js/main.js">
 </script>
 </body>
 </html>

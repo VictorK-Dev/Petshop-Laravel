@@ -1,0 +1,43 @@
+/* Identidade visual e tema claro */
+
+:root {
+    color-scheme: light;
+    --primary: #12645B;
+    --on-primary: #fff;
+    --accent: #F4A340;
+    --accent-ink: #A85C17;
+    --bg: #FFF7EB;
+    --surface: #fff;
+    --soft: #DCEDE5;
+    --ink: #24332E;
+    --muted: #52635C;
+    --border: #75877E;
+    --line: #dce5dd;
+    --focus: #12645B;
+    --danger: #A33131;
+    --danger-bg: #fce8e5;
+    --shadow: 0 12px 36px #20392b0a;
+    --radius: 18px;
+    --heading: Nunito,'Trebuchet MS',Arial,sans-serif;
+    --body: Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* Tema escuro */
+
+:root[data-theme=dark] {
+    color-scheme: dark;
+    --primary: #6BC7B5;
+    --on-primary: #13201D;
+    --accent-ink: #F4A340;
+    --bg: #121A18;
+    --surface: #1D2925;
+    --soft: #263D35;
+    --ink: #EDF3EF;
+    --muted: #B4C5BC;
+    --border: #71867C;
+    --line: #3c5148;
+    --focus: #F4A340;
+    --danger: #FFB4AC;
+    --danger-bg: #442a28;
+    --shadow: 0 12px 36px #0002;
+}
