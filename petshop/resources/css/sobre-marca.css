@@ -1,0 +1,98 @@
+/* Organização e alinhamento da seção Nossa proposta */
+.proposal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.proposal-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    min-width: 0;
+    padding: clamp(24px, 3.5vw, 48px);
+}
+
+.proposal-copy p {
+    max-width: 62ch;
+    line-height: 1.7;
+}
+
+/* Cartão institucional com a identidade visual */
+.proposal-brand {
+    min-width: 0;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: clamp(24px, 4vw, 52px);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.proposal-brand__mark {
+    width: min(100%, clamp(205px, 23vw, 310px));
+}
+
+.proposal-brand__logo {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+/* Logotipo vertical e variante por tema em todas as telas */
+:root .proposal-brand .proposal-brand__logo {
+    display: none;
+}
+
+:root:not([data-theme="dark"]) .proposal-brand .proposal-brand__logo.logo-light,
+:root[data-theme="dark"] .proposal-brand .proposal-brand__logo.logo-dark {
+    display: block;
+}
+
+.proposal-brand__slogan {
+    max-width: 29ch;
+    font-family: var(--heading);
+    font-size: clamp(1.125rem, 1.8vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    text-wrap: balance;
+}
+
+/* Reorganização em coluna única em telas menores */
+@media (max-width: 850px) {
+    .proposal-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .proposal-brand {
+        min-height: 260px;
+    }
+}
+
+/* Dimensionamento do logotipo em celulares */
+@media (max-width: 600px) {
+    .proposal-brand {
+        min-height: 240px;
+        gap: 18px;
+        padding: 24px 18px;
+    }
+
+    .proposal-brand__mark {
+        width: min(100%, 205px);
+    }
+
+}
+
+/* Marca oficial da UFVJM */
+.institution-mark--logo img { width: min(100%, 290px); height: auto; margin-inline: auto; }
+.institution-mark--logo small { color: #52635C; }
+.institution-mark--logo { gap: 10px; }

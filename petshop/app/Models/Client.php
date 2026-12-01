@@ -2,28 +2,22 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+#[Fillable(['name', 'email', 'password', 'cellphone'])]
+#[Hidden(['password', 'remember_token'])]
 class Client extends Authenticatable
 {
     use Notifiable;
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'cellphone',
-        'address'
-    ];
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $table = 'clients';
 
-    function casts():array{
+    public function casts(): array
+    {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',

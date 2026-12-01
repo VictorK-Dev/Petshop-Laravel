@@ -2,28 +2,19 @@
 
 namespace App\Models;
 
-
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
+#[Fillable(['name', 'email', 'password', 'cellphone'])]
+#[Hidden(['password', 'remember_token'])]
 class Employee extends Authenticatable
 {
-
     use Notifiable;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'cellphone'
-    ];
-
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    function casts():array{
+    protected function casts(): array
+    {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
