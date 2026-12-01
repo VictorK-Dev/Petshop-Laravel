@@ -118,25 +118,18 @@
 <h2>
        Públicas
       </h2>
-<h3>(4 de 6 Implementados)</h3>
 <div class="preview-map-links">
 <a class="text-link" href="{{route('index')}}">
-        index.blade.php
+        index
        </a>
 <a class="text-link" href="{{route('produtos')}}">
-        produtos.blade.php
+        produtos
        </a>
 <a class="text-link" href="{{route('servicos')}}">
-        servicos.blade.php
+        servicos
        </a>
 <a class="text-link" href="{{route('sobre')}}">
-        sobre.blade.php
-       </a>
-<a class="text-link" href="../403.html">
-        403.html (Não implementado)
-       </a>
-<a class="text-link" href="../404.html">
-        404.html (Não implementado)
+        sobre
        </a>
 </div>
 </section>
@@ -144,22 +137,15 @@
 <h2>
        Autenticação
       </h2>
-<h3> (3 de 5 Implementados)</h3>
 <div class="preview-map-links">
 <a class="text-link" href="{{route('cadastro')}}">
-        auth/cadastro.blade.php
+        auth/cadastro
        </a>
 <a class="text-link" href="{{route('login')}}">
-        auth/login.blade.php
+        auth/login
        </a>
 <a class="text-link" href="{{route('recuperar')}}">
-        auth/recuperar.blade.php
-       </a>
-<a class="text-link" href="../auth/redefinir.html">
-        auth/redefinir.html (Não Implementado)
-       </a>
-<a class="text-link" href="../auth/completar-perfil.html">
-        auth/completar-perfil.html (Não Implementado)
+        auth/recuperar
        </a>
 </div>
 </section>
@@ -167,39 +153,35 @@
 <h2>
        Cliente
       </h2>
-<h3>(10 de 10 Implementados)</h3>
 <div class="preview-map-links">
 <a class="text-link" href="{{route('cliente.index')}}">
-        cliente/index.blade.php
-       </a>
-<a class="text-link" href="{{ route('cliente.perfil') }}">
-        cliente/perfil.blade.php
+        cliente/index
        </a>
 <h4>Pets</h4>
 <a class="text-link" href="{{ route('cliente.pets.detalhes') }}">
-        cliente/pet-detalhes.blade.php
+        cliente/pet-detalhes
        </a>
 <a class="text-link" href="{{ route('cliente.pets.editar') }}">
-        cliente/pet-editar.blade.php
+        cliente/pet-editar
        </a>
 <a class="text-link" href="{{ route('cliente.pets.novo') }}">
-        cliente/pet-novo.blade.php
+        cliente/pet-novo
        </a>
 <a class="text-link" href="{{ route('cliente.pets.index') }}">
-        cliente/pets.blade.php
+        cliente/pets
        </a>
 <h4>Agendamentos</h4>
 <a class="text-link" href="{{route('cliente.agendamentos.detalhes')}}">
-        cliente/agendamento-detalhes.blade.php
+        cliente/agendamento-detalhes
        </a>
 <a class="text-link" href="{{route('cliente.agendamentos.index')}}">
-        cliente/agendamentos.blade.php
+        cliente/agendamentos
        </a>
 <a class="text-link" href="{{route('cliente.agendamentos.agendar')}}">
-        cliente/agendar.blade.php
+        cliente/agendar
        </a>
 <a class="text-link" href="{{ route('cliente.agendamentos.reagendar') }}">
-        cliente/reagendar.blade.php
+        cliente/reagendar
        </a>
 
 </div>
@@ -208,79 +190,43 @@
 <h2>
        Administração
       </h2>
-<h3>(0 de 24 Implementados)</h3>
 <div class="preview-map-links">
-<a class="text-link" href="admin/agendamento-detalhes.html">
-        admin/agendamento-detalhes.html
+<a class="text-link" href="{{route('admin.index')}}">
+       admin/index
+</a>
+<h4>Agendamentos</h4>
+<a class="text-link" href="{{ route('admin.agendamentos.detalhes') }}">
+        admin/agendamento-detalhes
        </a>
-<a class="text-link" href="admin/agendamentos.html">
-        admin/agendamentos.html
+<a class="text-link" href="{{ route('admin.agendamentos.index') }}">
+        admin/agendamentos
        </a>
-<a class="text-link" href="admin/animais.html">
-        admin/animais.html
+<h4>Animais</h4>
+<a class="text-link" href="{{ route('admin.animais.index') }}">
+        admin/animais
        </a>
-<a class="text-link" href="admin/animal-detalhes.html">
-        admin/animal-detalhes.html
+<a class="text-link" href="{{route('admin.animais.detalhes')}}">
+        admin/animal-detalhes
        </a>
-<a class="text-link" href="admin/categorias.html">
-        admin/categorias.html
+<h4>Clientes</h4>
+<a class="text-link" href="{{ route('admin.clientes.detalhes') }}">
+        admin/cliente-detalhes
        </a>
-<a class="text-link" href="admin/categorias/detalhes.html">
-        admin/categorias/detalhes.html
+<a class="text-link" href="{{ route('admin.clientes.index') }}">
+        admin/clientes
        </a>
-<a class="text-link" href="admin/categorias/editar.html">
-        admin/categorias/editar.html
+<h4>Serviços</h4>
+<a class="text-link" href="{{route('admin.servicos.index')}}">
+        admin/servicos/servicos
        </a>
-<a class="text-link" href="admin/categorias/novo.html">
-        admin/categorias/novo.html
+<a class="text-link" href="{{route('admin.servicos.detalhes')}}">
+        admin/servicos/detalhes
        </a>
-<a class="text-link" href="admin/cliente-detalhes.html">
-        admin/cliente-detalhes.html
+<a class="text-link" href="{{route('admin.servicos.editar')}}">
+        admin/servicos/editar
        </a>
-<a class="text-link" href="admin/clientes.html">
-        admin/clientes.html
-       </a>
-<a class="text-link" href="admin/index.html">
-        admin/index.html
-       </a>
-<a class="text-link" href="admin/marcas.html">
-        admin/marcas.html
-       </a>
-<a class="text-link" href="admin/marcas/detalhes.html">
-        admin/marcas/detalhes.html
-       </a>
-<a class="text-link" href="admin/marcas/editar.html">
-        admin/marcas/editar.html
-       </a>
-<a class="text-link" href="admin/marcas/novo.html">
-        admin/marcas/novo.html
-       </a>
-<a class="text-link" href="admin/perfil.html">
-        admin/perfil.html
-       </a>
-<a class="text-link" href="admin/produtos.html">
-        admin/produtos.html
-       </a>
-<a class="text-link" href="admin/produtos/detalhes.html">
-        admin/produtos/detalhes.html
-       </a>
-<a class="text-link" href="admin/produtos/editar.html">
-        admin/produtos/editar.html
-       </a>
-<a class="text-link" href="admin/produtos/novo.html">
-        admin/produtos/novo.html
-       </a>
-<a class="text-link" href="admin/servicos.html">
-        admin/servicos.html
-       </a>
-<a class="text-link" href="admin/servicos/detalhes.html">
-        admin/servicos/detalhes.html
-       </a>
-<a class="text-link" href="admin/servicos/editar.html">
-        admin/servicos/editar.html
-       </a>
-<a class="text-link" href="admin/servicos/novo.html">
-        admin/servicos/novo.html
+<a class="text-link" href="{{route('admin.servicos.novo')}}">
+        admin/servicos/novo
        </a>
 </div>
 </section>

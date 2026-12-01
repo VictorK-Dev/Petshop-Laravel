@@ -8,12 +8,6 @@ class ClienteController extends Controller
     {
         return view('cliente/index');
     }
-
-    public function perfil()
-    {
-        return view('cliente/perfil');
-    }
-
     public function agendamento_detalhes()
     {
         return view('cliente/agendamento-detalhes');
