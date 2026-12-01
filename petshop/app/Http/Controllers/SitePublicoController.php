@@ -23,5 +23,10 @@ class SitePublicoController extends Controller
     {
         return view('sobre');
     }
+
+    public function preview()
+    {
+        return view ('preview');
+    }
 }
 
