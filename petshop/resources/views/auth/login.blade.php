@@ -79,7 +79,7 @@
 @endif
 
 <div class="auth-fields stack">
-<div aria-label="Tipo de conta" class="tabs" data-role-tabs data-initial-role="{{ old('tipo_conta', 'cliente') }}" role="tablist">
+<div aria-label="Tipo de conta" class="tabs" data-role-tabs data-role-mode="panels" data-initial-role="{{ old('tipo_conta', 'cliente') }}" role="tablist">
 <button aria-controls="panel-cliente" aria-selected="true" data-role-tab="cliente" id="tab-cliente" role="tab" type="button">
        Cliente
       </button>
@@ -87,15 +87,8 @@
        Funcionário
       </button>
 </div>
+
 <div aria-labelledby="tab-cliente" class="stack" id="panel-cliente" role="tabpanel">
-
-
-
-
-
-
-
-
 <form class="stack" action="{{ route('cliente.login.processar') }}" method="POST">
         @csrf
 
@@ -127,47 +120,12 @@
                 </div>
         </div>
         
-        <label class="check">
-                <input name="remember" type="checkbox" value="1"/>
-                        Lembrar de mim
-        </label>
-        
-        <a class="text-link" href="{{ route('recuperar')}}">
-                Esqueci minha senha
-        </a>
-        
-        
-        
         <div class="form-actions">
                 <button class="button primary" type="submit">
                         Entrar
                 </button>
         </div>
 </form>
-
-
-
-
-
-
-
-
-<div class="or">
-       ou continue com
-      </div>
-<button class="button google full" data-laravel-action="/auth/google" data-preview-action="O login Google será conectado pelo Laravel Socialite. Nenhuma conta foi acessada." type="button">
-<svg aria-hidden="true" viewbox="0 0 48 48">
-<path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.9h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15.1z" fill="#4285F4">
-</path>
-<path d="M24 44c5.5 0 10.1-1.8 13.5-4.4l-6.6-5.1c-1.8 1.2-4.2 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z" fill="#34A853">
-</path>
-<path d="M12.6 28a12 12 0 0 1 0-8V14.7H5.8a20 20 0 0 0 0 18.6L12.6 28z" fill="#FBBC05">
-</path>
-<path d="M24 11.6c3 0 5.7 1 7.8 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 14.7l6.8 5.3C14.2 15.2 18.7 11.6 24 11.6z" fill="#EA4335">
-</path>
-</svg>
-       Continuar com Google
-      </button>
 <p>
        Ainda não possui conta?
        <a class="text-link" href="{{ route('cadastro')}}">
@@ -175,16 +133,10 @@
        </a>
 </p>
 </div>
+
+
+
 <div aria-labelledby="tab-funcionario" class="stack" hidden="" id="panel-funcionario" role="tabpanel">
-
-
-
-
-
-
-
-
-
 <form class="stack" action="{{ route('funcionario.login.processar') }}" method="POST">
 @csrf
 @if ($errors->funcionarioLogin->any())
@@ -210,21 +162,8 @@
 <button aria-label="Mostrar senha" aria-pressed="false" class="icon-button password-toggle" data-password-toggle="login-funcionario-password" title="Mostrar senha" type="button"><svg aria-hidden="true" class="icon" data-eye-open="" viewbox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg aria-hidden="true" class="icon" data-eye-closed="" hidden="" viewbox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 10.7a3 3 0 0 0 4 4"></path><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.9 0 9.5 7 9.5 7a18.8 18.8 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C4.2 8.1 2.5 12 2.5 12s3.6 6.5 9.5 6.5a10.6 10.6 0 0 0 3-.4"></path></svg><span class="sr-only" data-password-label="">Mostrar senha</span></button>
 </div>
 </div>
-<label class="check">
-<input name="remember" type="checkbox" value="1"/>
-        Lembrar de mim
-       </label>
-<details>
-<summary>
-         Esqueci minha senha
-        </summary>
-<p class="notice">
-         Para recuperar seu acesso, entre em contato com a administração da PetSpace.
-        </p>
-</details>
-<p class="small muted">
-        Acesso exclusivo a funcionários previamente cadastrados.
-       </p>
+
+
 <!-- Mensagens de autenticação: o Laravel controla a visibilidade após a validação. -->
 
 
@@ -237,19 +176,16 @@
 </div>
 </form>
 
-
-
-
-
-
-
-
+<p class="small muted">
+        Acesso exclusivo a funcionários previamente cadastrados.
+        <a class="text-link" href="{{ route('cadastro')}}">
+                Cadastre-se
+        </a>
+</p>
 
 </div>
 </div>
-<p class="preview-note">
-     Prévia de autenticação. Use somente dados fictícios durante os testes.
-    </p></section>
+</section>
 </main>
 <!-- Mensagens e confirmações -->
 <div aria-live="polite" class="toast" hidden="" id="toast" role="status">

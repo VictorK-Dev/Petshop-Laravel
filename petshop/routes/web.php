@@ -3,7 +3,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SitePublicoController;
-use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 
@@ -19,9 +18,6 @@ Route::get('/', [SitePublicoController::class, 'index'])->name('index');
 Route::get('/produtos', [SitePublicoController::class, 'produtos'])->name('produtos');
 Route::get('/servicos', [SitePublicoController::class, 'servicos'])->name('servicos');
 Route::get('/sobre', [SitePublicoController::class, 'sobre'])->name('sobre');
-//[SITE PÚBLICO - LOGIN]
-Route::get('/login', [LoginController::class, 'login'])->name('login');
-Route::get('/recuperar', [LoginController::class, 'recuperar'])->name('recuperar');
 
 //[AREA DO CLIENTE]
 Route::prefix('cliente')->name('cliente.')->group(function () {
@@ -77,13 +73,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 /*
 ===================================================================================
-ROTAS DE FUNCIONALIDADES
+ROTAS DO LOGIN E CADASTRO
 ================================================================================
 */
-// Página de cadastro compartilhada
-Route::get('/cadastro', function () {
-    return view('auth.cadastro');
-})->name('cadastro');
+Route::get('/cadastro', function () {return view('auth.cadastro');})->name('cadastro');
+Route::get('/login', function () {return view('auth.login');})->name('login');
 
 // Cadastro de cliente
 Route::post('/cadastro/cliente', [ClienteController::class, 'cadastro'])
@@ -93,7 +87,7 @@ Route::post('/cadastro/cliente', [ClienteController::class, 'cadastro'])
 Route::post('/cadastro/funcionario', [AdminController::class, 'cadastro'])
     ->name('funcionario.cadastro.processar');
 
-
+// Login de cliente
 Route::post('/cliente/login', [ClienteController::class, 'login'])
     ->name('cliente.login.processar');
 
