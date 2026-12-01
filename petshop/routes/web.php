@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PetController;
 
 /*
 ===================================================================================
@@ -49,6 +50,7 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
         Route::get('/editar', function () {return view('cliente/pet-editar');})->name('editar');
         Route::get('/novo', function () {return view('cliente/pet-novo');})->name('novo');
         Route::get('/', function () {return view('cliente/pets');})->name('index');
+        Route::resource('/', \App\Http\Controllers\PetController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
     });
 });
 /*

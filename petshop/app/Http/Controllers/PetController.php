@@ -11,39 +11,65 @@ class PetController extends Controller
     /**
      * Listar todos os pets ativos.
      */
-    public function index(): JsonResponse
+    public function index()
     {
         $pets = Pet::where('is_deleted', false)
             ->with('client')
             ->orderBy('name')
             ->get();
 
-        return response()->json($pets, 200);
+        return view('cliente/pets', compact('pets'));
     }
 
     /**
      * Cadastrar um novo pet.
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request)
     {
+        $clienteId = session('cliente_id');
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'species' => 'required|string|max:255',
             'race' => 'required|string|max:255',
             'size' => 'required|string|max:255',
-            'age' => 'required|string|max:255',
+            'age_years' => 'required|numeric|min:0|max:255',
+            'age_months' => 'nullable|numeric|min:0|max:11',
             'sex' => 'required|string|max:255',
             'weight' => 'nullable|numeric|min:0',
             'observations' => 'nullable|string',
-            'client_id' => 'nullable|exists:client,id',
+        ], [
+            'name.required' => 'O nome do pet é obrigatório.',
+            'species.required' => 'A espécie do pet é obrigatória.',
+            'race.required' => 'A raça do pet é obrigatória.',
+            'size.required' => 'O tamanho do pet é obrigatório.',
+            'age_years.numeric' => 'A idade do pet deve ser um número.',
+            'age_years.min' => 'A idade do pet não pode ser negativa.',
+            'age_months.numeric' => 'Os meses de idade do pet devem ser um número.',
+            'age_months.min' => 'Os meses de idade do pet não podem ser negativos.',
+            'age_months.max' => 'Os meses de idade do pet não podem ser maiores que 11.',
+            'age_years.required' => 'A idade do pet é obrigatória.',
+            'sex.required' => 'O sexo do pet é obrigatório.',
+            'weight.numeric' => 'O peso do pet deve ser um número.',
+            'weight.min' => 'O peso do pet não pode ser negativo.',
         ]);
 
-        $pet = Pet::create($validated);
+        $age = trim($validated['age_years'] . ' anos ' . $validated['age_months'] . ' meses');
 
-        return response()->json([
-            'message' => 'Pet cadastrado com sucesso!',
-            'pet' => $pet
-        ], 201);
+        $pet = Pet::create([
+            'name' => $validated['name'],
+            'species' => $validated['species'],
+            'race' => $validated['race'],
+            'size' => $validated['size'],
+            'age' => $age,
+            'sex' => $validated['sex'],
+            'weight' => $validated['weight'],
+            'observations' => $validated['observations'],
+            'client_id' => $clienteId,
+        ]);
+
+        return redirect()->route('cliente.pets.index')
+            ->with('sucesso', 'Pet cadastrado com sucesso!');
     }
 
     /**
