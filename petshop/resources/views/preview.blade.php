@@ -116,8 +116,9 @@
 <div class="preview-map-grid">
 <section class="surface preview-map-card">
 <h2>
-       Públicas (4 de 6 Implementados)
+       Públicas
       </h2>
+<h3>(4 de 6 Implementados)</h3>
 <div class="preview-map-links">
 <a class="text-link" href="{{route('index')}}">
         index.blade.php
@@ -141,8 +142,9 @@
 </section>
 <section class="surface preview-map-card">
 <h2>
-       Autenticação (3 de 5 Implementados)
+       Autenticação
       </h2>
+<h3> (3 de 5 Implementados)</h3>
 <div class="preview-map-links">
 <a class="text-link" href="{{route('cadastro')}}">
         auth/cadastro.blade.php
@@ -163,8 +165,10 @@
 </section>
 <section class="surface preview-map-card">
 <h2>
-       Cliente (10 de 10 Implementados)
+       Cliente
       </h2>
+<h3>(10 de 10 Implementados)</h3>
+<div class="preview-map-links">
 <a class="text-link" href="{{route('cliente.index')}}">
         cliente/index.blade.php
        </a>
@@ -185,7 +189,6 @@
         cliente/pets.blade.php
        </a>
 <h4>Agendamentos</h4>
-<div class="preview-map-links">
 <a class="text-link" href="{{route('cliente.agendamentos.detalhes')}}">
         cliente/agendamento-detalhes.blade.php
        </a>
@@ -205,6 +208,7 @@
 <h2>
        Administração
       </h2>
+<h3>(0 de 24 Implementados)</h3>
 <div class="preview-map-links">
 <a class="text-link" href="admin/agendamento-detalhes.html">
         admin/agendamento-detalhes.html
