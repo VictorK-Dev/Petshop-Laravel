@@ -76,15 +76,6 @@
 </svg>
       Agendar serviço
      </a>
-<a href="{{route('cliente.perfil')}}">
-<svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-<circle cx="12" cy="8" r="3.5">
-</circle>
-<path d="M5 20v-2a7 7 0 0 1 14 0v2">
-</path>
-</svg>
-      Meu perfil
-     </a>
 </nav>
 <nav aria-label="Sessão" class="sidebar-foot">
 <a class="" href="{{route('index')}}">
@@ -141,14 +132,6 @@
         </option>
 </select>
 </label>
-<a aria-label="Meu perfil" class="icon-button" href="{{route('cliente.perfil')}}">
-<svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-<circle cx="12" cy="8" r="3.5">
-</circle>
-<path d="M5 20v-2a7 7 0 0 1 14 0v2">
-</path>
-</svg>
-</a>
 </div>
 </header>
 <main class="dash-main" id="main">

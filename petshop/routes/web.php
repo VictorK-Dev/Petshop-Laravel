@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SitePublicoController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/preview', [SitePublicoController::class, 'preview'])->name('preview');
 //[SITE PÚBLICO - TELA INICIAL]
@@ -20,7 +21,6 @@ Route::get('/recuperar', [LoginController::class, 'recuperar'])->name('recuperar
 //[AREA DO CLIENTE]
 Route::prefix('cliente')->name('cliente.')->group(function () {
     Route::get('/', [ClienteController::class, 'index'])->name('index');
-    Route::get('/perfil', [ClienteController::class, 'perfil'])->name('perfil');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
         Route::get('/detalhes', [ClienteController::class, 'agendamento_detalhes'])->name('detalhes');
@@ -37,4 +37,33 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
     });
 });
 
+//[AREA DO ADMIN]
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
 
+    //[AREA DO ADMIN - AGENDAMENTOS]
+    Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
+        Route::get('/detalhes', [AdminController::class, 'agendamento_detalhes'])->name('detalhes');
+        Route::get('/', [AdminController::class, 'agendamentos'])->name('index');
+    });
+
+    //[AREA DO ADMIN - ANIMAIS]
+    Route::prefix('animais')->name('animais.')->group(function () {
+        Route::get('/detalhes', [AdminController::class, 'animal_detalhes'])->name('detalhes');
+        Route::get('/', [AdminController::class, 'animais'])->name('index');
+    });
+
+    //[AREA DO ADMIN - CLIENTES]
+    Route::prefix('clientes')->name('clientes.')->group(function () {
+        Route::get('/detalhes', [AdminController::class, 'clientes_detalhes'])->name('detalhes');
+        Route::get('/', [AdminController::class, 'clientes'])->name('index');
+    });
+
+    //[AREA DO ADMIN - SERVICOS]
+    Route::prefix('servicos')->name('servicos.')->group(function () {
+        Route::get('/detalhes', [AdminController::class, 'servicos_detalhes'])->name('detalhes');
+        Route::get('/novo', [AdminController::class, 'servicos_novo'])->name('novo');
+        Route::get('/editar', [AdminController::class, 'servicos_editar'])->name('editar');
+        Route::get('/', [AdminController::class, 'servicos'])->name('index');
+    });
+});
