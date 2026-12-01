@@ -13,6 +13,8 @@ class Employee extends Authenticatable
 {
     use Notifiable;
 
+    protected $table = 'employee';
+
     protected function casts(): array
     {
         return [

@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Entrar | PetSpace
@@ -71,8 +69,17 @@
       Acesse sua conta.
      </p>
 </div>
+
+@if (session('sucesso'))
+    <div class="notice" role="status">{{ session('sucesso') }}</div>
+@endif
+
+@if (session('status'))
+    <div class="notice" role="status">{{ session('status') }}</div>
+@endif
+
 <div class="auth-fields stack">
-<div aria-label="Tipo de conta" class="tabs" role="tablist">
+<div aria-label="Tipo de conta" class="tabs" data-role-tabs data-initial-role="{{ old('tipo_conta', 'cliente') }}" role="tablist">
 <button aria-controls="panel-cliente" aria-selected="true" data-role-tab="cliente" id="tab-cliente" role="tab" type="button">
        Cliente
       </button>
@@ -81,37 +88,70 @@
       </button>
 </div>
 <div aria-labelledby="tab-cliente" class="stack" id="panel-cliente" role="tabpanel">
-<form class="stack" data-laravel-action="/login/cliente" data-laravel-method="POST" data-preview-form="" method="post">
-<div class="field">
-<label for="login-cliente-email">
-         E-mail *
+
+
+
+
+
+
+
+
+<form class="stack" action="{{ route('cliente.login.processar') }}" method="POST">
+        @csrf
+
+        @if ($errors->clienteLogin->any())
+            <div class="alert alert-danger" role="alert">
+                @foreach ($errors->clienteLogin->all() as $erro)
+                    <p>{{ $erro }}</p>
+                @endforeach
+            </div>
+        @endif
+        <input type="hidden" name="tipo_conta" value="cliente">
+
+        <div class="field">
+                <label for="login-cliente-email">
+                        E-mail *
+                </label>
+
+                <input autocomplete="email" id="login-cliente-email" name="email" required="" type="email"/>
+        </div>
+                
+        <div class="field">
+                <label for="login-cliente-password">
+                        Senha *
+                </label>
+
+                <div class="password-wrap">
+                        <input autocomplete="current-password" id="login-cliente-password" name="password" required="" type="password"/>
+                        <button aria-label="Mostrar senha" aria-pressed="false" class="icon-button password-toggle" data-password-toggle="login-cliente-password" title="Mostrar senha" type="button"><svg aria-hidden="true" class="icon" data-eye-open="" viewbox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg aria-hidden="true" class="icon" data-eye-closed="" hidden="" viewbox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 10.7a3 3 0 0 0 4 4"></path><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.9 0 9.5 7 9.5 7a18.8 18.8 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C4.2 8.1 2.5 12 2.5 12s3.6 6.5 9.5 6.5a10.6 10.6 0 0 0 3-.4"></path></svg><span class="sr-only" data-password-label="">Mostrar senha</span></button>
+                </div>
+        </div>
+        
+        <label class="check">
+                <input name="remember" type="checkbox" value="1"/>
+                        Lembrar de mim
         </label>
-<input autocomplete="email" id="login-cliente-email" name="email" required="" type="email"/>
-</div>
-<div class="field">
-<label for="login-cliente-password">
-         Senha *
-        </label>
-<div class="password-wrap">
-<input autocomplete="current-password" id="login-cliente-password" name="password" required="" type="password"/>
-<button aria-label="Mostrar senha" aria-pressed="false" class="icon-button password-toggle" data-password-toggle="login-cliente-password" title="Mostrar senha" type="button"><svg aria-hidden="true" class="icon" data-eye-open="" viewbox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg aria-hidden="true" class="icon" data-eye-closed="" hidden="" viewbox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 10.7a3 3 0 0 0 4 4"></path><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.9 0 9.5 7 9.5 7a18.8 18.8 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C4.2 8.1 2.5 12 2.5 12s3.6 6.5 9.5 6.5a10.6 10.6 0 0 0 3-.4"></path></svg><span class="sr-only" data-password-label="">Mostrar senha</span></button>
-</div>
-</div>
-<label class="check">
-<input name="remember" type="checkbox" value="1"/>
-        Lembrar de mim
-       </label>
-<a class="text-link" href="{{ route('recuperar')}}">
-        Esqueci minha senha
-       </a>
-<div class="notice" data-form-result="" hidden="" role="status" tabindex="-1">
-</div>
-<div class="form-actions">
-<button class="button primary" type="submit">
-         Entrar
-        </button>
-</div>
+        
+        <a class="text-link" href="{{ route('recuperar')}}">
+                Esqueci minha senha
+        </a>
+        
+        
+        
+        <div class="form-actions">
+                <button class="button primary" type="submit">
+                        Entrar
+                </button>
+        </div>
 </form>
+
+
+
+
+
+
+
+
 <div class="or">
        ou continue com
       </div>
@@ -136,7 +176,25 @@
 </p>
 </div>
 <div aria-labelledby="tab-funcionario" class="stack" hidden="" id="panel-funcionario" role="tabpanel">
-<form class="stack" data-laravel-action="/login/funcionario" data-laravel-method="POST" data-preview-form="" method="post">
+
+
+
+
+
+
+
+
+
+<form class="stack" action="{{ route('funcionario.login.processar') }}" method="POST">
+@csrf
+@if ($errors->funcionarioLogin->any())
+    <div class="alert alert-danger" role="alert">
+        @foreach ($errors->funcionarioLogin->all() as $erro)
+            <p>{{ $erro }}</p>
+        @endforeach
+    </div>
+@endif
+<input type="hidden" name="tipo_conta" value="funcionario">
 <div class="field">
 <label for="login-funcionario-email">
          E-mail *
@@ -168,12 +226,8 @@
         Acesso exclusivo a funcionários previamente cadastrados.
        </p>
 <!-- Mensagens de autenticação: o Laravel controla a visibilidade após a validação. -->
-<div class="notice error" data-auth-error="invalid" hidden="" role="alert">
-        E-mail ou senha incorretos. Verifique suas credenciais e tente novamente.
-       </div>
-<div class="notice error" data-auth-error="wrong-role" hidden="" role="alert">
-        Esta conta não pertence a um funcionário. Utilize a área de login do cliente.
-       </div>
+
+
 <div class="notice" data-form-result="" hidden="" role="status" tabindex="-1">
 </div>
 <div class="form-actions">
@@ -182,6 +236,15 @@
         </button>
 </div>
 </form>
+
+
+
+
+
+
+
+
+
 </div>
 </div>
 <p class="preview-note">

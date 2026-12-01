@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Cadastro | PetSpace
@@ -71,24 +69,58 @@
       Faça parte do universo PetSpace.
      </p>
 </div>
-<form class="auth-fields stack" data-laravel-action="/cadastro" data-laravel-method="POST" data-preview-form="" method="post">
+
+<div class="field">
+    <label for="tipo-cadastro">Tipo de conta *</label>
+    <select id="tipo-cadastro" name="tipo_cadastro" form="form-cadastro" required>
+        <option value="cliente" {{ old('tipo_cadastro', 'cliente') === 'cliente' ? 'selected' : '' }}>Cliente</option>
+        <option value="funcionario" {{ old('tipo_cadastro') === 'funcionario' ? 'selected' : '' }}>Funcionário</option>
+    </select>
+</div>
+
+
+
+
+
+<form class="auth-fields stack" id="form-cadastro" action="{{ route('cliente.cadastro.processar') }}" method="POST">
+@csrf
+{{-- Mensagens de erro --}}
+@if ($errors->any())
+     <div class="alert alert-danger">
+          @foreach ($errors->all() as $erro)
+               <p>{{ $erro }}</p>
+          @endforeach
+     </div>
+@endif
+
 <div class="field">
 <label for="name">
        Nome completo *
       </label>
-<input autocomplete="name" id="name" name="name" required="" type="text"/>
+<input autocomplete="name" id="name" name="name" required="" type="text"  value="{{ old('name') }}"/>
 </div>
 <div class="field">
 <label for="email">
        E-mail *
       </label>
-<input autocomplete="email" id="email" name="email" required="" type="email"/>
+<input autocomplete="email" id="email" name="email" required="" type="email" value="{{ old('email') }}"/>
 </div>
 <div class="field">
 <label for="telefone">
        Telefone *
       </label>
-<input autocomplete="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required="" type="tel"/>
+<input autocomplete="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required="" type="tel" value="{{ old('telefone') }}"/>
+</div>
+<div class="field" id="campo-codigo-funcionario" hidden>
+    <label for="codigo-funcionario">Código de convite de funcionário *</label>
+    <input
+        id="codigo-funcionario"
+        name="codigo_funcionario"
+        type="password"
+        autocomplete="off"
+        disabled
+    />
+    <p class="small muted">Solicite este código à administração da PetSpace.</p>
 </div>
 <div class="field">
 <label for="register-password">
@@ -116,6 +148,12 @@
       </button>
 </div>
 </form>
+
+
+
+
+
+
 <div class="or">
      ou
     </div>
@@ -159,6 +197,34 @@
 </div>
 </dialog>
 <script defer="" src="../../js/main.js">
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tipoCadastro = document.getElementById('tipo-cadastro');
+    const formulario = document.getElementById('form-cadastro');
+    const campoCodigo = document.getElementById('campo-codigo-funcionario');
+    const codigoFuncionario = document.getElementById('codigo-funcionario');
+
+    if (!tipoCadastro || !formulario) return;
+
+    const rotaCliente = @json(route('cliente.cadastro.processar'));
+    const rotaFuncionario = @json(route('funcionario.cadastro.processar'));
+
+    function atualizarFormulario() {
+        const funcionario = tipoCadastro.value === 'funcionario';
+
+        formulario.action = funcionario ? rotaFuncionario : rotaCliente;
+
+        if (campoCodigo && codigoFuncionario) {
+            campoCodigo.hidden = !funcionario;
+            codigoFuncionario.disabled = !funcionario;
+            codigoFuncionario.required = funcionario;
+        }
+    }
+
+    tipoCadastro.addEventListener('change', atualizarFormulario);
+    atualizarFormulario();
+});
 </script>
 </body>
 </html>

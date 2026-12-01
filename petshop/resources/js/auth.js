@@ -6,5 +6,7 @@ tabs.forEach(tab => { tab.addEventListener('click', () => selectRole(tab.dataset
     e.preventDefault();
     selectRole(tab.dataset.roleTab === 'cliente' ? 'funcionario' : 'cliente', true);
 } }); });
-if (tabs.length)
-    selectRole('cliente');
+if (tabs.length) {
+    const initialRole = document.querySelector('[data-role-tabs]')?.dataset.initialRole;
+    selectRole(initialRole === 'funcionario' ? 'funcionario' : 'cliente');
+}

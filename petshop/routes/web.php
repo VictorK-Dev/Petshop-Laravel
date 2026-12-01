@@ -7,6 +7,12 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 
+/*
+===================================================================================
+ROTAS DAS VIEWS
+================================================================================
+*/
+
 Route::get('/preview', [SitePublicoController::class, 'preview'])->name('preview');
 //[SITE PÚBLICO - TELA INICIAL]
 Route::get('/', [SitePublicoController::class, 'index'])->name('index');
@@ -15,7 +21,6 @@ Route::get('/servicos', [SitePublicoController::class, 'servicos'])->name('servi
 Route::get('/sobre', [SitePublicoController::class, 'sobre'])->name('sobre');
 //[SITE PÚBLICO - LOGIN]
 Route::get('/login', [LoginController::class, 'login'])->name('login');
-Route::get('/cadastro', [LoginController::class, 'cadastro'])->name('cadastro');
 Route::get('/recuperar', [LoginController::class, 'recuperar'])->name('recuperar');
 
 //[AREA DO CLIENTE]
@@ -67,3 +72,31 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'servicos'])->name('index');
     });
 });
+
+
+
+/*
+===================================================================================
+ROTAS DE FUNCIONALIDADES
+================================================================================
+*/
+// Página de cadastro compartilhada
+Route::get('/cadastro', function () {
+    return view('auth.cadastro');
+})->name('cadastro');
+
+// Cadastro de cliente
+Route::post('/cadastro/cliente', [ClienteController::class, 'cadastro'])
+    ->name('cliente.cadastro.processar');
+
+// Cadastro de funcionário
+Route::post('/cadastro/funcionario', [AdminController::class, 'cadastro'])
+    ->name('funcionario.cadastro.processar');
+
+
+Route::post('/cliente/login', [ClienteController::class, 'login'])
+    ->name('cliente.login.processar');
+
+// Login de funcionário
+Route::post('/funcionario/login', [AdminController::class, 'login'])
+    ->name('funcionario.login.processar');
