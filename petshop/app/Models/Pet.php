@@ -7,22 +7,31 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pet extends Model
 {
+    protected $table = 'pet';
+
     protected $fillable = [
         'name',
         'species',
         'race',
-        'client_id'
+        'size',
+        'age',
+        'sex',
+        'weight',
+        'observations',
+        'is_deleted',
+        'client_id',
     ];
 
-    function casts():array{
-        return [
-            'client_id'=> 'integer'
-        ];
-    }
+    protected $casts = [
+        'weight' => 'float',
+        'is_deleted' => 'boolean',
+    ];
 
-
-    function client():BelongsTo{
+    /**
+     * Relacionamento com Client
+     */
+    public function client(): BelongsTo
+    {
         return $this->belongsTo(Client::class);
     }
-
 }
