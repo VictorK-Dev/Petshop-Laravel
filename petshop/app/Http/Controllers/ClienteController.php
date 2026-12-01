@@ -8,54 +8,6 @@ use Illuminate\Support\Facades\Hash;
 
 class ClienteController extends Controller
 {
-    public function index()
-    {
-        return view('cliente/index');
-    }
-
-    public function agendamento_detalhes()
-    {
-        return view('cliente/agendamento-detalhes');
-    }
-
-    public function agendamentos()
-    {
-        return view('cliente/agendamentos');
-    }
-
-    public function agendar()
-    {
-        return view('cliente/agendar');
-    }
-
-    public function reagendar()
-    {
-        return view('cliente/reagendar');
-    }
-
-    public function pet_detalhes()
-    {
-        return view('cliente/pet-detalhes');
-    }
-
-    public function pet_editar()
-    {
-        return view('cliente/pet-editar');
-    }
-
-    public function pet_novo()
-    {
-        return view('cliente/pet-novo');
-    }
-
-    public function pets()
-    {
-        return view('cliente/pets');
-    }
-
-    /**
-     * Cadastro público de clientes.
-     */
     public function cadastro(Request $request)
     {
         $dados = $request->validate([
@@ -85,9 +37,6 @@ class ClienteController extends Controller
             ->with('sucesso', 'Cadastro realizado com sucesso! Entre com sua conta de cliente.');
     }
 
-    /**
-     * Login de clientes usando sessão própria do PetSpace.
-     */
     public function login(Request $request)
     {
         $request->validateWithBag('clienteLogin', [

@@ -144,9 +144,6 @@
 <a class="text-link" href="{{route('login')}}">
         auth/login
        </a>
-<a class="text-link" href="{{route('recuperar')}}">
-        auth/recuperar
-       </a>
 </div>
 </section>
 <section class="surface preview-map-card">

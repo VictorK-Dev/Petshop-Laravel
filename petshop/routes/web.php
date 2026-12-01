@@ -2,7 +2,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SitePublicoController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 
@@ -12,85 +11,77 @@ ROTAS DAS VIEWS
 ================================================================================
 */
 
-Route::get('/preview', [SitePublicoController::class, 'preview'])->name('preview');
-//[SITE PÚBLICO - TELA INICIAL]
-Route::get('/', [SitePublicoController::class, 'index'])->name('index');
-Route::get('/produtos', [SitePublicoController::class, 'produtos'])->name('produtos');
-Route::get('/servicos', [SitePublicoController::class, 'servicos'])->name('servicos');
-Route::get('/sobre', [SitePublicoController::class, 'sobre'])->name('sobre');
-
-//[AREA DO CLIENTE]
-Route::prefix('cliente')->name('cliente.')->group(function () {
-    Route::get('/', [ClienteController::class, 'index'])->name('index');
-    //[AREA DO CLIENTE - AGENDAMENTOS]
-    Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
-        Route::get('/detalhes', [ClienteController::class, 'agendamento_detalhes'])->name('detalhes');
-        Route::get('/', [ClienteController::class, 'agendamentos'])->name('index');
-        Route::get('/agendar', [ClienteController::class, 'agendar'])->name('agendar');
-        Route::get('/reagendar', [ClienteController::class, 'reagendar'])->name('reagendar');
-    });
-    //[AREA DO CLIENTE - PETS]
-    Route::prefix('pets')->name('pets.')->group(function () {
-        Route::get('/detalhes', [ClienteController::class, 'pet_detalhes'])->name('detalhes');
-        Route::get('/editar', [ClienteController::class, 'pet_editar'])->name('editar');
-        Route::get('/novo', [ClienteController::class, 'pet_novo'])->name('novo');
-        Route::get('/', [ClienteController::class, 'pets'])->name('index');
-    });
-});
-
-//[AREA DO ADMIN]
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [AdminController::class, 'index'])->name('index');
-
-    //[AREA DO ADMIN - AGENDAMENTOS]
-    Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
-        Route::get('/detalhes', [AdminController::class, 'agendamento_detalhes'])->name('detalhes');
-        Route::get('/', [AdminController::class, 'agendamentos'])->name('index');
-    });
-
-    //[AREA DO ADMIN - ANIMAIS]
-    Route::prefix('animais')->name('animais.')->group(function () {
-        Route::get('/detalhes', [AdminController::class, 'animal_detalhes'])->name('detalhes');
-        Route::get('/', [AdminController::class, 'animais'])->name('index');
-    });
-
-    //[AREA DO ADMIN - CLIENTES]
-    Route::prefix('clientes')->name('clientes.')->group(function () {
-        Route::get('/detalhes', [AdminController::class, 'clientes_detalhes'])->name('detalhes');
-        Route::get('/', [AdminController::class, 'clientes'])->name('index');
-    });
-
-    //[AREA DO ADMIN - SERVICOS]
-    Route::prefix('servicos')->name('servicos.')->group(function () {
-        Route::get('/detalhes', [AdminController::class, 'servicos_detalhes'])->name('detalhes');
-        Route::get('/novo', [AdminController::class, 'servicos_novo'])->name('novo');
-        Route::get('/editar', [AdminController::class, 'servicos_editar'])->name('editar');
-        Route::get('/', [AdminController::class, 'servicos'])->name('index');
-    });
-});
-
-
+Route::get('/preview', function () {return view('preview');})->name('preview');
+Route::get('/', function () {return view('index');})->name('index');
+Route::get('/produtos', function () {return view('produtos');})->name('produtos');
+Route::get('/servicos',function () {return view('servicos');})->name('servicos');
+Route::get('/sobre', function() {return view('sobre');})->name('sobre');
 
 /*
 ===================================================================================
-ROTAS DO LOGIN E CADASTRO
+ROTAS DE AUTENTICAÇÃO
 ================================================================================
 */
 Route::get('/cadastro', function () {return view('auth.cadastro');})->name('cadastro');
 Route::get('/login', function () {return view('auth.login');})->name('login');
+Route::post('/cadastro/cliente', [ClienteController::class, 'cadastro'])->name('cliente.cadastro.processar');
+Route::post('/cadastro/funcionario', [AdminController::class, 'cadastro'])->name('funcionario.cadastro.processar');
+Route::post('/cliente/login', [ClienteController::class, 'login'])->name('cliente.login.processar');
+Route::post('/funcionario/login', [AdminController::class, 'login'])->name('funcionario.login.processar');
 
-// Cadastro de cliente
-Route::post('/cadastro/cliente', [ClienteController::class, 'cadastro'])
-    ->name('cliente.cadastro.processar');
+/*
+===================================================================================
+ROTAS DO CLIENTE
+================================================================================
+*/
+Route::prefix('cliente')->name('cliente.')->group(function () {
+    Route::get('/', function () {return view('cliente/index');})->name('index');
+    //[AREA DO CLIENTE - AGENDAMENTOS]
+    Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
+        Route::get('/detalhes', function () {return view('cliente/agendamento_detalhes');})->name('detalhes');
+        Route::get('/', function () {return view('cliente/agendamentos');})->name('index');
+        Route::get('/agendar', function () {return view('cliente/agendar');})->name('agendar');
+        Route::get('/reagendar', function () {return view('cliente/reagendar');})->name('reagendar');
+    });
+    //[AREA DO CLIENTE - PETS]
+    Route::prefix('pets')->name('pets.')->group(function () {
+        Route::get('/detalhes', function () {return view('cliente/pet-detalhes');})->name('detalhes');
+        Route::get('/editar', function () {return view('cliente/pet-editar');})->name('editar');
+        Route::get('/novo', function () {return view('cliente/pet-novo');})->name('novo');
+        Route::get('/', function () {return view('cliente/pets');})->name('index');
+    });
+});
+/*
+===================================================================================
+ROTAS DO FUNCIONARIO/ADMIN
+================================================================================
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {return view('admin/index');})->name('index');
 
-// Cadastro de funcionário
-Route::post('/cadastro/funcionario', [AdminController::class, 'cadastro'])
-    ->name('funcionario.cadastro.processar');
+    //[AGENDAMENTOS]
+    Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
+        Route::get('/detalhes', function () {return view('admin/agendamento-detalhes');})->name('detalhes');
+        Route::get('/', function () {return view('admin/agendamentos');})->name('index');
+    });
 
-// Login de cliente
-Route::post('/cliente/login', [ClienteController::class, 'login'])
-    ->name('cliente.login.processar');
+    //[ANIMAIS]
+    Route::prefix('animais')->name('animais.')->group(function () {
+        Route::get('/detalhes', function () {return view('admin/animal-detalhes');})->name('detalhes');
+        Route::get('/', function () {return view('admin/animais');})->name('index');
+    });
 
-// Login de funcionário
-Route::post('/funcionario/login', [AdminController::class, 'login'])
-    ->name('funcionario.login.processar');
+    //[CLIENTES]
+    Route::prefix('clientes')->name('clientes.')->group(function () {
+        Route::get('/detalhes', function () {return view('admin/cliente-detalhes');})->name('detalhes');
+        Route::get('/', function () {return view('admin/clientes');})->name('index');
+    });
+
+    //[SERVICOS]
+    Route::prefix('servicos')->name('servicos.')->group(function () {
+        Route::get('/detalhes', function () {return view('admin/servicos/detalhes');})->name('detalhes');
+        Route::get('/novo', function () {return view('admin/servicos/novo');})->name('novo');
+        Route::get('/editar', function () {return view('admin/servicos/editar');})->name('editar');
+        Route::get('/', function () {return view('admin/servicos/servicos');})->name('index');
+    });
+});
