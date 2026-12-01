@@ -1,11 +1,14 @@
 # petshop
 
-Páginas do front não adicionadas na branch de migrations:
+Colocar no .env:
 
-Públicas:
-- 403.html : página de erro 403
-- 404.html : página de erro 404
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+EMPLOYEE_REGISTRATION_CODE=seu_codigo_secreto
 
-Autenticação:
-- auth/completar-perfil.html : Adicionar telefone pra fazer login google
-- auth/redefinir.html : Redefinir senha
+Rodar no Terminal:
+- php artisan config:clear

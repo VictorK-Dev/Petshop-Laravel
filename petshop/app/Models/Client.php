@@ -14,7 +14,7 @@ class Client extends Authenticatable
 {
     use Notifiable;
 
-    protected $table = 'clients';
+    protected $table = 'client';
 
     public function casts(): array
     {
