@@ -6,7 +6,16 @@ $$('[data-toggle]').forEach(button => { const target = document.getElementById(b
 function closeSidebar() { const sidebar = $('#sidebar'); if (!sidebar?.classList.contains('is-open')) return; sidebar.classList.remove('is-open'); $('.overlay')?.classList.remove('is-open'); const trigger = $('[data-toggle=sidebar]'); trigger?.setAttribute('aria-expanded', 'false'); trigger?.focus(); }
 $('.overlay')?.addEventListener('click', closeSidebar);
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
-$$('[data-preview-form]').forEach(form => { form.addEventListener('submit', event => { event.preventDefault(); const output = $('[data-form-result]', form); const message = 'Interface em prévia. O envio será realizado pelo Laravel após a integração; nenhum dado foi gravado.'; if (output) { output.textContent = message; output.hidden = false; output.focus(); } else notice(message); }); });
+
+$$('[data-preview-form]').forEach(form => { 
+    form.addEventListener('submit', event =>
+         { event.preventDefault(); const output =
+             $('[data-form-result]', form);
+             const message = 'Interface em prévia. O envio será realizado pelo Laravel após a integração; nenhum dado foi gravado.'; 
+             if (output) { output.textContent = message; output.hidden = false; output.focus(); } else notice(message); }); });
+
+
+
 $$('[data-preview-action]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); notice(button.dataset.previewAction || 'Esta ação depende da integração com Laravel.'); }));
 function syncPasswordToggle(button, visible) { button.classList.toggle('is-visible', visible); button.setAttribute('aria-pressed', String(visible)); const label = visible ? 'Ocultar senha' : 'Mostrar senha'; button.setAttribute('aria-label', label); button.setAttribute('title', label); const sr = button.querySelector('[data-password-label]'); if (sr) sr.textContent = label; const open = button.querySelector('[data-eye-open]'); const closed = button.querySelector('[data-eye-closed]'); if (open) open.hidden = visible; if (closed) closed.hidden = !visible; if (!open && !closed) button.textContent = visible ? 'Ocultar' : 'Mostrar'; }
 $$('[data-password-toggle]').forEach(button => { const field = document.getElementById(button.dataset.passwordToggle); if (!field) return; syncPasswordToggle(button, field.type === 'text'); button.addEventListener('click', () => { const willShow = field.type === 'password'; field.type = willShow ? 'text' : 'password'; syncPasswordToggle(button, willShow); }); });

@@ -379,6 +379,12 @@
     box-shadow: var(--shadow);
 }
 
+.tabs button.active {
+    color: var(--cor-texto-ativo);
+    background-color: var(--cor-fundo-ativo);
+    font-weight: bold;
+}
+
 .google {
     background: #fff;
     color: #3c4043;
