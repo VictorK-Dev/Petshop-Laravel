@@ -68,26 +68,23 @@ class PetController extends Controller
             'client_id' => $clienteId,
         ]);
 
-        return redirect()->route('cliente.pets.index')
-            ->with('sucesso', 'Pet cadastrado com sucesso!');
-    }
-
-    /**
-     * Exibir um pet específico.
-     */
-    public function show(string $id): JsonResponse
-    {
-        $pet = Pet::where('is_deleted', false)
-            ->with('client')
-            ->find($id);
-
-        if (!$pet) {
-            return response()->json([
-                'message' => 'Pet não encontrado!'
-            ], 404);
+        if($pet){
+            return redirect()->route('cliente.pets.index')
+                ->with('sucesso', 'Pet cadastrado com sucesso!');
         }
 
-        return response()->json($pet, 200);
+        return redirect()->route('cliente.pets.index')
+            ->with('status',' Não foi possível salvar o Pet no Banco!');
+
+
+    }
+
+    public function showAll(){
+        $pets = Pet::where('is_deleted', false)
+            ->with('client')
+            ->get();
+
+        return view('cliente.pets.index', compact('pets'));
     }
 
     /**
