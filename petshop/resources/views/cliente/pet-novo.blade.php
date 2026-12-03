@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Cadastrar pet | PetSpace
@@ -40,19 +38,31 @@
        Preencha os dados do animal. Os campos com * são obrigatórios.
       </p>
 </div>
-<form class="surface stack" data-laravel-action="/cliente/pets" data-laravel-method="POST" data-preview-form="" enctype="multipart/form-data" method="post">
+<form class="surface stack" 
+action="{{ route('cliente.pets.store') }}" 
+method="POST">
+@csrf
 <div class="form-grid">
 <div class="field">
+@if ($errors->any())
+    <div class="error-messages">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 <label for="nome">
          Nome do pet *
         </label>
-<input id="nome" name="nome" required="" type="text"/>
+<input id="nome" name="name" required="" type="text"/>
 </div>
 <div class="field">
 <label for="especie">
          Espécie *
         </label>
-<select id="especie" name="especie" required="">
+<select id="especie" name="species" required="">
 <option selected="" value="">
           Selecione
          </option>
@@ -83,13 +93,13 @@
 <label for="raca">
          Raça
         </label>
-<input id="raca" name="raca" type="text"/>
+<input id="raca" name="race" type="text"/>
 </div>
 <div class="field">
 <label for="sexo">
          Sexo *
         </label>
-<select id="sexo" name="sexo" required="">
+<select id="sexo" name="sex" required="">
 <option selected="" value="">
           Selecione
          </option>
@@ -108,25 +118,25 @@
 <label for="idade_anos">
          Idade (anos)
         </label>
-<input id="idade_anos" min="0" name="idade_anos" step="1" type="number"/>
+<input id="idade_anos" min="0" name="age_years" step="1" type="number"/>
 </div>
 <div class="field">
 <label for="idade_meses">
          Idade (meses)
         </label>
-<input id="idade_meses" max="11" min="0" name="idade_meses" step="1" type="number"/>
+<input id="idade_meses" max="11" min="0" name="age_months" step="1" type="number"/>
 </div>
 <div class="field">
 <label for="peso_kg">
          Peso (kg)
         </label>
-<input id="peso_kg" min="0.01" name="peso_kg" step="0.01" type="number"/>
+<input id="peso_kg" min="0.01" name="weight" step="0.01" type="number"/>
 </div>
 <div class="field">
 <label for="porte">
          Porte
         </label>
-<select id="porte" name="porte">
+<select id="porte" name="size">
 <option selected="" value="">
           Selecione
          </option>
@@ -141,18 +151,11 @@
          </option>
 </select>
 </div>
-<div class="field">
-<label for="foto">
-         Fotografia (opcional)
-        </label>
-<input accept="image/jpeg,image/png,image/webp" data-image-preview="preview-foto" id="foto" name="foto" type="file"/>
-</div>
-<img alt="Prévia do arquivo selecionado" class="preview-photo" hidden="" id="preview-foto"/>
 <div class="field span">
 <label for="observacoes">
          Observações
         </label>
-<textarea id="observacoes" name="observacoes"></textarea>
+<textarea id="observacoes" name="observations"></textarea>
 </div>
 </div>
 <div class="notice" data-form-result="" hidden="" role="status" tabindex="-1">
