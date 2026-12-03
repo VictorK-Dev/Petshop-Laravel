@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('age');
             $table->string('sex');
             $table->float('weight',2)->default(0.00);
-            $table->string('observations')->nullable();
+            $table->string('observations')->default('Não possui Observações.');
             $table->boolean('is_deleted')->default(false);
             $table->foreignId('client_id')->nullable()->index()->constrained('client') ;
             $table->timestamps();

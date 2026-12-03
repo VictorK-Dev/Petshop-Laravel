@@ -17,7 +17,6 @@ class Pet extends Model
         'age',
         'sex',
         'weight',
-        'observations',
         'is_deleted',
         'client_id',
     ];
