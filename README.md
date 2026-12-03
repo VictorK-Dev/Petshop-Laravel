@@ -12,3 +12,5 @@ EMPLOYEE_REGISTRATION_CODE=seu_codigo_secreto
 
 Rodar no Terminal:
 - php artisan config:clear
+
+FAVOR APAGAR E RECRIAR O BANCO PARA REINICIALIZAR TODAS AS TABELAS

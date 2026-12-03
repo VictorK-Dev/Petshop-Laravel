@@ -13,12 +13,10 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('client_id')->constrained('client')->cascadeOnDelete();
-            $table->foreignId('pet_id')->constrained('pet');
-            $table->dateTime('start_time');
-            $table->dateTime('end_time');
-            $table->string('type');
-            $table->boolean('is_completed')->default(false);
+            $table->string('name');
+            $table->text('description')->nullable()->default(null);
+            $table->float('price',4)->default(0.0000);
+            $table->boolean('is_deleted')->default(false);
             $table->timestamps();
         });
     }
@@ -31,3 +29,4 @@ return new class extends Migration
         Schema::dropIfExists('services');
     }
 };
+

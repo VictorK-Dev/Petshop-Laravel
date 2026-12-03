@@ -29,9 +29,15 @@
 <div class="dash-content">
 @include('components.dashboard.topbar-cliente')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
+                <p class="preview-note" style="margin-bottom:18px">
+                    @if (session('sucesso'))
+                        {{ session('sucesso') }}
+                    @elseif (session('status'))
+                        {{ session('status') }}
+                    @else
+                        Seja Bem Vindo ao PetSpace
+                    @endif
+                </p>
 <div class="page-heading">
 <h1>
        Meus pets
