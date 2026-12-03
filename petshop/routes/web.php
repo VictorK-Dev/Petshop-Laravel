@@ -39,7 +39,7 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
     Route::get('/', function () {return view('cliente/index');})->name('index');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
-        Route::get('/detalhes', function () {return view('cliente/agendamento_detalhes');})->name('detalhes');
+        Route::get('/detalhes', function () {return view('cliente/agendamento-detalhes');})->name('detalhes');
         Route::get('/', function () {return view('cliente/agendamentos');})->name('index');
         Route::get('/agendar', function () {return view('cliente/agendar');})->name('agendar');
         Route::get('/reagendar', function () {return view('cliente/reagendar');})->name('reagendar');
