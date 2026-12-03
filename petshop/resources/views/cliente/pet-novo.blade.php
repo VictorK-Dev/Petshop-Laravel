@@ -25,7 +25,7 @@
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
-@include('components.dashboard.topbar')
+@include('components.dashboard.topbar-cliente')
 <main class="dash-main" id="main">
 <p class="preview-note" style="margin-bottom:18px">
       Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
@@ -38,8 +38,8 @@
        Preencha os dados do animal. Os campos com * são obrigatórios.
       </p>
 </div>
-<form class="surface stack" 
-action="{{ route('cliente.pets.store') }}" 
+<form class="surface stack"
+action="{{ route('cliente.pets.store') }}"
 method="POST">
 @csrf
 <div class="form-grid">
