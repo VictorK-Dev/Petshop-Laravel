@@ -59,7 +59,7 @@ ROTAS DO FUNCIONARIO/ADMIN
 ================================================================================
 */
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {return view('admin/index');})->name('index');
+    Route::get('/', [AdminController::class, 'index'])->name('index');
 
     //[AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
@@ -69,14 +69,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     //[ANIMAIS]
     Route::prefix('animais')->name('animais.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/animal-detalhes');})->name('detalhes');
-        Route::get('/', function () {return view('admin/animais');})->name('index');
+        Route::get('/{pet}', [AdminController::class, 'DetalhesPet'])->whereNumber('pet')->name('detalhes');
+        Route::get('/', [AdminController::class, 'ListarAnimais'])->name('index');
     });
 
     //[CLIENTES]
     Route::prefix('clientes')->name('clientes.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/cliente-detalhes');})->name('detalhes');
-        Route::get('/', function () {return view('admin/clientes');})->name('index');
+        Route::get('/{cliente}', [AdminController::class, 'DetalhesCliente'])->whereNumber('cliente')->name('detalhes');
+        Route::get('/', [AdminController::class, 'ListarClientes'])->name('index');
     });
 
     //[SERVICOS]

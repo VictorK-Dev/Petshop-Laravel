@@ -6,9 +6,18 @@ use Illuminate\Http\Request;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\ServicesController;
+use App\Models\Client;
+use App\Models\Pet;
 
 class AdminController extends Controller
 {
+    public function index()
+    {
+        $clientesCount = Client::count();
+        $animaisCount = Pet::where('is_deleted', false)->count();
+
+        return view('admin.index', compact('clientesCount', 'animaisCount'));
+    }
     public function cadastro(Request $request)
     {
         $dados = $request->validate([
@@ -77,6 +86,35 @@ class AdminController extends Controller
         ]);
 
         return redirect()->route('admin.index');
+    }
+
+    public function ListarClientes()
+    {
+        $clientes = Client::all();
+        return view('admin/clientes', compact('clientes'));
+    }
+
+    public function DetalhesCliente(Client $cliente)
+    {
+        $cliente->load([
+            'pets' => function ($query) {
+                $query->where('is_deleted', false)
+                    ->orderBy('name');
+            }
+        ]);
+        return view('admin/cliente-detalhes', compact('cliente'));
+    }
+
+    public function ListarAnimais()
+    {
+        $pets = Pet::where('is_deleted', false)->get();
+        return view('admin/animais', compact('pets'));
+    }
+
+    public function DetalhesPet(Pet $pet)
+    {
+        $pet->load(['client']);
+        return view('admin/animal-detalhes', compact('pet'));
     }
 
     public function excluirServico($id)

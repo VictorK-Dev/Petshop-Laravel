@@ -27,11 +27,8 @@
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
-@include('components.dashboard.topbar')
+@include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
 <div class="page-heading">
 <h1>
        Perfil do cliente
@@ -50,19 +47,19 @@
          Nome
         </dt>
 <dd>
-         Cliente de exemplo
+         {{ $cliente->name }}
         </dd>
 <dt>
          E-mail
         </dt>
 <dd>
-         exemplo@example.com
+         {{ $cliente->email }}
         </dd>
 <dt>
          Telefone
         </dt>
 <dd>
-         (00) 00000-0000
+         {{ $cliente->cellphone }}
         </dd>
 </dl>
 </section>
@@ -86,37 +83,22 @@
 </tr>
 </thead>
 <tbody>
-<tr data-row="">
-<td>
-            Thor
-           </td>
-<td>
-            Cachorro
-           </td>
-<td>
-<a class="text-link" href="{{route('admin.animais.detalhes')}}?exemplo=1">
-             Ver ficha
-            </a>
-</td>
-</tr>
-<tr data-row="">
-<td>
-            Luna
-           </td>
-<td>
-            Gato
-           </td>
-<td>
-<a class="text-link" href="{{route('admin.animais.detalhes')}}?exemplo=2">
-             Ver ficha
-            </a>
-</td>
-</tr>
-<tr data-table-empty="" hidden="">
-<td colspan="3">
-            Nenhum resultado encontrado.
-           </td>
-</tr>
+    @forelse ($cliente->pets as $pet)
+        <tr>
+            <td>{{ $pet->name }}</td>
+            <td>{{ $pet->species }}</td>
+            <td>
+                <a class="text-link"
+                   href="{{ route('admin.animais.detalhes', $pet) }}">
+                    Ver ficha
+                </a>
+            </td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="3">Este cliente ainda não possui animais cadastrados.</td>
+        </tr>
+    @endforelse
 </tbody>
 </table>
 </div>

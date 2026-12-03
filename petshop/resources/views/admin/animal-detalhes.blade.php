@@ -27,11 +27,9 @@
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
-@include('components.dashboard.topbar')
+@include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
+
 <div class="page-heading">
 <h1>
        Ficha do animal
@@ -46,31 +44,30 @@
         Dados do animal
        </h2>
 <div class="two">
-<img alt="" class="" height="280" loading="lazy" src="../../assets/images/fotos/cachorro.jpg" width="400"/>
 <dl class="data-list">
 <dt>
           Nome
          </dt>
 <dd>
-          Thor
+         {{ $pet->name }}
          </dd>
 <dt>
           Espécie
          </dt>
 <dd>
-          Cachorro
+         {{ $pet->species }}
          </dd>
 <dt>
           Raça
          </dt>
 <dd>
-          Golden Retriever
+          {{ $pet->race}}
          </dd>
 <dt>
           Sexo
          </dt>
 <dd>
-          Macho
+          {{ $pet->sex }}
          </dd>
 <dt>
           Idade
@@ -82,19 +79,19 @@
           Peso
          </dt>
 <dd>
-          28 kg
+          {{ $pet->weight }} kg
          </dd>
 <dt>
           Porte
          </dt>
 <dd>
-          Grande
+          {{ $pet->size }}
          </dd>
 <dt>
           Observações
          </dt>
 <dd>
-          Não informadas
+          {{ $pet->observations }}
          </dd>
 </dl>
 </div>
@@ -103,8 +100,8 @@
 <h2>
         Proprietário
        </h2>
-<a class="text-link" href="{{route('admin.clientes.detalhes')}}">
-        Cliente de exemplo
+<a class="text-link" href="{{route('admin.clientes.detalhes', $pet->client)}}">
+        {{ $pet->client->name }}
        </a>
 </section>
 <section class="surface stack">
@@ -189,169 +186,6 @@
 </td>
 <td>
 <a class="text-link" href="{{route('admin.agendamentos.detalhes')}}?exemplo=0003">
-             Ver detalhes
-            </a>
-</td>
-</tr>
-<tr data-table-empty="" hidden="">
-<td colspan="7">
-            Nenhum resultado encontrado.
-           </td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-</div>
-<div class="stack" data-example="2" hidden="">
-<section class="surface stack">
-<h2>
-        Dados do animal
-       </h2>
-<div class="two">
-<img alt="" class="" height="280" loading="lazy" src="../../assets/images/fotos/gato.jpg" width="400"/>
-<dl class="data-list">
-<dt>
-          Nome
-         </dt>
-<dd>
-          Luna
-         </dd>
-<dt>
-          Espécie
-         </dt>
-<dd>
-          Gato
-         </dd>
-<dt>
-          Raça
-         </dt>
-<dd>
-          Sem raça definida
-         </dd>
-<dt>
-          Sexo
-         </dt>
-<dd>
-          Fêmea
-         </dd>
-<dt>
-          Idade
-         </dt>
-<dd>
-          2 anos
-         </dd>
-<dt>
-          Peso
-         </dt>
-<dd>
-          4 kg
-         </dd>
-<dt>
-          Porte
-         </dt>
-<dd>
-          Pequeno
-         </dd>
-<dt>
-          Observações
-         </dt>
-<dd>
-          Não informadas
-         </dd>
-</dl>
-</div>
-</section>
-<section class="surface stack">
-<h2>
-        Proprietário
-       </h2>
-<a class="text-link" href="{{route('admin.clientes.detalhes')}}">
-        Cliente de exemplo
-       </a>
-</section>
-<section class="surface stack">
-<h2>
-        Histórico de atendimentos
-       </h2>
-<div class="table-wrap">
-<table id="pet-history-1">
-<thead>
-<tr>
-<th scope="col">
-            Código
-           </th>
-<th scope="col">
-            Pet
-           </th>
-<th scope="col">
-            Serviço
-           </th>
-<th scope="col">
-            Data e horário
-           </th>
-<th scope="col">
-            Valor
-           </th>
-<th scope="col">
-            Status
-           </th>
-<th scope="col">
-            Ações
-           </th>
-</tr>
-</thead>
-<tbody>
-<tr data-filter="agendado" data-row="">
-<td>
-            #0002
-           </td>
-<td>
-            Luna
-           </td>
-<td>
-            Consulta veterinária
-           </td>
-<td>
-            03/12/2026 · 14h–15h
-           </td>
-<td>
-            R$ 100,00
-           </td>
-<td>
-<span class="status agendado">
-             Agendado
-            </span>
-</td>
-<td>
-<a class="text-link" href="{{route('admin.agendamentos.detalhes')}}?exemplo=0002">
-             Ver detalhes
-            </a>
-</td>
-</tr>
-<tr data-filter="cancelado" data-row="">
-<td>
-            #0004
-           </td>
-<td>
-            Luna
-           </td>
-<td>
-            Consulta veterinária
-           </td>
-<td>
-            18/11/2026 · 15h–16h
-           </td>
-<td>
-            R$ 100,00
-           </td>
-<td>
-<span class="status cancelado">
-             Cancelado
-            </span>
-</td>
-<td>
-<a class="text-link" href="{{route('admin.agendamentos.detalhes')}}?exemplo=0004">
              Ver detalhes
             </a>
 </td>

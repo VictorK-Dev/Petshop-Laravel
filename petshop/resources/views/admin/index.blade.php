@@ -27,7 +27,7 @@
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
-@include('components.dashboard.topbar')
+@include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
 <p class="preview-note" style="margin-bottom:18px">
       Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
@@ -80,7 +80,7 @@
         Clientes cadastrados
        </span>
 <strong>
-        1
+        {{ $clientesCount }}
        </strong>
 </div>
 <div class="surface stat">
@@ -100,7 +100,7 @@
         Animais cadastrados
        </span>
 <strong>
-        2
+        {{ $animaisCount }}
        </strong>
 </div>
 <div class="surface stat">

@@ -27,11 +27,8 @@
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
-@include('components.dashboard.topbar')
+@include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
 <div class="page-heading">
 <h1>
        Clientes
@@ -71,18 +68,19 @@
 </tr>
 </thead>
 <tbody>
+@foreach ($clientes as $cliente)
 <tr data-row="">
 <td>
-           Cliente de exemplo
+      {{ $cliente->name }}
           </td>
 <td>
-           exemplo@example.com
+          {{ $cliente->email }}
           </td>
 <td>
-           (00) 00000-0000
+           {{ $cliente->cellphone }}
           </td>
 <td>
-<a class="text-link" href="{{ route('admin.clientes.detalhes') }}">
+<a class="text-link" href="{{ route('admin.clientes.detalhes', $cliente) }}">
             Ver perfil
            </a>
 </td>
@@ -92,6 +90,7 @@
            Nenhum resultado encontrado.
           </td>
 </tr>
+@endforeach
 </tbody>
 </table>
 </div>

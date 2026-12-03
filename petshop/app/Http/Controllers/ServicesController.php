@@ -11,7 +11,7 @@ use App\Models\Pet;
 class ServicesController extends Controller
 {
     // CADASTRAR SERVIÇO
-    public function cadastrar(Request $request)
+    public function create(Request $request)
     {
         $request->validate([
             'client_id' => 'required|exists:client,id',

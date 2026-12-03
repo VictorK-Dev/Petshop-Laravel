@@ -27,11 +27,8 @@
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
-@include('components.dashboard.topbar')
+@include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
 <div class="page-heading">
 <h1>
        Animais
@@ -105,48 +102,29 @@
 </tr>
 </thead>
 <tbody>
-<tr data-filter="cachorro" data-row="">
+@foreach ($pets as $pet)
+<tr data-filter="{{ $pet->species }}" data-row="">
 <td>
-           Thor
+           {{ $pet->name }}
           </td>
 <td>
-           Cachorro
+           {{ $pet->species }}
           </td>
 <td>
-           Golden Retriever
+           {{ $pet->race}}
           </td>
 <td>
-<a class="text-link" href="{{route('admin.clientes.detalhes')}}">
-            Cliente de exemplo
+<a class="text-link" href="{{route('admin.clientes.detalhes', $pet->client)}}">
+            {{ $pet->client->name }}
            </a>
 </td>
 <td>
-<a class="text-link" href="{{route('admin.animais.detalhes')}}?exemplo=1">
+<a class="text-link" href="{{route('admin.animais.detalhes', $pet)}}">
             Ver ficha
            </a>
 </td>
 </tr>
-<tr data-filter="gato" data-row="">
-<td>
-           Luna
-          </td>
-<td>
-           Gato
-          </td>
-<td>
-           Sem raça definida
-          </td>
-<td>
-<a class="text-link" href="{{route('admin.clientes.detalhes')}}">
-            Cliente de exemplo
-           </a>
-</td>
-<td>
-<a class="text-link" href="{{route('admin.animais.detalhes')}}?exemplo=2">
-            Ver ficha
-           </a>
-</td>
-</tr>
+@endforeach
 <tr data-table-empty="" hidden="">
 <td colspan="5">
            Nenhum resultado encontrado.
