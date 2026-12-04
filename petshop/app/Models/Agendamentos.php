@@ -5,6 +5,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Services;
 
 class Agendamentos extends Model
 {
@@ -37,4 +38,9 @@ class Agendamentos extends Model
     {
         return $this->belongsTo(Pet::class, 'pet_id');
     }
+    
+    public function service(): BelongsTo
+{
+    return $this->belongsTo(Services::class, 'services_id');
+}
 }

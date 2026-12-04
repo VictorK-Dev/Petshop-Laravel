@@ -3,172 +3,93 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Models\Agendamentos;
+use App\Models\Pet;
+use App\Models\Services;
+use Carbon\Carbon;
 
 class AgendamentosController extends Controller
 {
-    //
-}
-
-
-/*
-
-
-
-class ServicesController extends Controller
-{
-    // CADASTRAR SERVIÇO
-    public function create(Request $request)
+    public function store(Request $request)
     {
-        $request->validate([
-            'client_id' => 'required|exists:client,id',
-            'pet_id' => 'required|exists:pet,id',
-            'start_time' => 'required|date',
-            'end_time' => 'required|date|after:start_time',
-            'type' => 'required|string|max:255',
-            'is_completed' => 'sometimes|boolean',
+        // Verifica se existe um cliente autenticado
+        $clienteId = session('cliente_id');
+
+        if (!$clienteId || session('auth_tipo') !== 'cliente') {
+            return redirect()->route('login')
+                ->with('erro', 'Você precisa estar logado como cliente para agendar.');
+        }
+
+        // Validação dos dados enviados pelo formulário
+        $dados = $request->validate([
+            'pet_id' => 'required|integer|exists:pet,id',
+            'servico_id' => 'required|integer|exists:services,id',
+            'data' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'horario' => 'required|date_format:H:i',
         ]);
 
-        // Verifica se o pet pertence ao cliente informado
-        $pet = Pet::where('id', $request->pet_id)
-            ->where('client_id', $request->client_id)
+        // Verifica se o pet pertence ao cliente autenticado
+        $pet = Pet::where('id', $dados['pet_id'])
+            ->where('client_id', $clienteId)
             ->first();
 
         if (!$pet) {
-            return response()->json([
-                'codigo' => 1,
-                'mensagem' => 'Este pet não pertence ao cliente informado.'
-            ], 422);
+            return back()
+                ->withInput()
+                ->withErrors(['pet_id' => 'O pet selecionado não pertence à sua conta.']);
         }
 
-        $service = Service::create([
-            'client_id' => $request->client_id,
-            'pet_id' => $request->pet_id,
-            'start_time' => $request->start_time,
-            'end_time' => $request->end_time,
-            'type' => $request->type,
-            'is_completed' => $request->is_completed ?? false,
-        ]);
-
-        return response()->json([
-            'codigo' => 2,
-            'mensagem' => 'Serviço cadastrado com sucesso!',
-            'service' => $service
-        ], 201);
-    }
-
-    // LISTAR TODOS OS SERVIÇOS
-    public function listar()
-    {
-        $services = Service::with(['client', 'pet'])->get();
-
-        return response()->json([
-            'codigo' => 3,
-            'mensagem' => 'Serviços encontrados!',
-            'services' => $services
-        ]);
-    }
-
-    // BUSCAR SERVIÇO POR ID
-    public function buscar($id)
-    {
-        $service = Service::with(['client', 'pet'])->find($id);
-
-        if (!$service) {
-            return response()->json([
-                'codigo' => 4,
-                'mensagem' => 'Serviço não encontrado.'
-            ], 404);
-        }
-
-        return response()->json([
-            'codigo' => 5,
-            'mensagem' => 'Serviço encontrado!',
-            'service' => $service
-        ]);
-    }
-
-    // ATUALIZAR SERVIÇO
-    public function atualizar(Request $request, $id)
-    {
-        $service = Service::find($id);
-
-        if (!$service) {
-            return response()->json([
-                'codigo' => 6,
-                'mensagem' => 'Serviço não encontrado.'
-            ], 404);
-        }
-
-        $request->validate([
-            'client_id' => 'sometimes|required|exists:client,id',
-            'pet_id' => 'sometimes|required|exists:pet,id',
-            'start_time' => 'sometimes|required|date',
-            'end_time' => 'sometimes|required|date|after:start_time',
-            'type' => 'sometimes|required|string|max:255',
-            'is_completed' => 'sometimes|boolean',
-        ]);
-
-        $clientId = $request->input('client_id', $service->client_id);
-        $petId = $request->input('pet_id', $service->pet_id);
-
-        $pet = Pet::where('id', $petId)
-            ->where('client_id', $clientId)
+        // Busca o serviço selecionado
+        $servico = Services::where('id', $dados['servico_id'])
+            ->where('is_deleted', false)
             ->first();
 
-        if (!$pet) {
-            return response()->json([
-                'codigo' => 7,
-                'mensagem' => 'Este pet não pertence ao cliente informado.'
-            ], 422);
+        if (!$servico) {
+            return back()
+                ->withInput()
+                ->withErrors(['servico_id' => 'O serviço selecionado não está disponível.']);
         }
 
-        $dados = $request->only([
-            'client_id',
-            'pet_id',
-            'start_time',
-            'end_time',
-            'type',
-            'is_completed'
-        ]);
+        // Combina a data e o horário selecionados
+        $inicio = Carbon::createFromFormat(
+            'Y-m-d H:i',
+            $dados['data'] . ' ' . $dados['horario']
+        );
 
-        $startTime = $dados['start_time'] ?? $service->start_time;
-        $endTime = $dados['end_time'] ?? $service->end_time;
-
-        if ($endTime <= $startTime) {
-            return response()->json([
-                'codigo' => 8,
-                'mensagem' => 'O horário de término deve ser posterior ao horário de início.'
-            ], 422);
+        // Impede agendamentos em horários passados
+        if ($inicio->lessThanOrEqualTo(now())) {
+            return back()
+                ->withInput()
+                ->withErrors(['horario' => 'Selecione um horário futuro.']);
         }
 
-        $service->update($dados);
+        // Calcula o horário final com base na duração do serviço
+        $fim = $inicio->copy()->addMinutes($servico->duration);
 
-        return response()->json([
-            'codigo' => 9,
-            'mensagem' => 'Serviço atualizado com sucesso!',
-            'service' => $service->fresh()
-        ]);
-    }
+        // Verifica se existe algum agendamento no mesmo intervalo
+        $conflito = Agendamentos::where('start_time', '<', $fim)
+            ->where('end_time', '>', $inicio)
+            ->exists();
 
-    // EXCLUIR SERVIÇO
-    public function excluir($id)
-    {
-        $service = Service::find($id);
-
-        if (!$service) {
-            return response()->json([
-                'codigo' => 10,
-                'mensagem' => 'Serviço não encontrado.'
-            ], 404);
+        if ($conflito) {
+            return back()
+                ->withInput()
+                ->withErrors(['horario' => 'Esse horário não está mais disponível. Selecione outro.']);
         }
 
-        $service->delete();
-
-        return response()->json([
-            'codigo' => 11,
-            'mensagem' => 'Serviço excluído com sucesso!'
+        // Salva o agendamento
+        Agendamentos::create([
+            'client_id' => $clienteId,
+            'pet_id' => $pet->id,
+            'services_id' => $servico->id,
+            'start_time' => $inicio,
+            'end_time' => $fim,
+            'is_completed' => false,
         ]);
+
+        return redirect()
+            ->route('cliente.agendamentos.index')
+            ->with('sucesso', 'Agendamento realizado com sucesso!');
     }
 }
-
-*/

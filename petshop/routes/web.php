@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\AgendamentosController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
@@ -42,7 +43,8 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
         Route::get('/detalhes', function () {return view('cliente/agendamento-detalhes');})->name('detalhes');
         Route::get('/', function () {return view('cliente/agendamentos');})->name('index');
-        Route::get('/agendar', function () {return view('cliente/agendar');})->name('agendar');
+        Route::get('/agendar', [ClienteController::class, 'agendar'])->name('agendar');
+        Route::post('/agendar', [AgendamentosController::class, 'store'])->name('store');
         Route::get('/reagendar', function () {return view('cliente/reagendar');})->name('reagendar');
     });
     //[AREA DO CLIENTE - PETS]

@@ -26,7 +26,52 @@
     const value = params.get(param);
     form.querySelectorAll(`[name=${name}]`).forEach(r => { if (r.value === value)
         r.checked = true; });
-} function review() { const data = new FormData(form), service = services[Number(data.get('servico_id')) - 1], start = data.get('horario') || '08:00', end = String(Number(start.slice(0, 2)) + 1).padStart(2, '0') + ':00'; const entries = [['Pet', names[Number(data.get('pet_id')) - 1]], ['Serviço', service?.[0]], ['Data', date.value.split('-').reverse().join('/')], ['Horário', start + '–' + end], ['Duração', '60 minutos'], ['Valor', service?.[1].toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })]]; const list = form.querySelector('[data-review]'); list.replaceChildren(); entries.forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v || '—'; list.append(dt, dd); }); } function show(focus = true) { sections.forEach((section, i) => { section.hidden = i !== step; }); markers.forEach((m, i) => { if (i === step)
+} 
+
+function review() {
+    const data = new FormData(form);
+
+    const petSelecionado = form.querySelector('[name="pet_id"]:checked');
+    const servicoSelecionado = form.querySelector('[name="servico_id"]:checked');
+    const horario = data.get('horario');
+
+    const nomePet = petSelecionado
+        ?.closest('label')
+        ?.querySelector('strong')
+        ?.textContent.trim();
+
+    const nomeServico = servicoSelecionado
+        ?.closest('label')
+        ?.querySelector('strong')
+        ?.textContent.trim();
+
+    const dataFormatada = date.value
+        ? date.value.split('-').reverse().join('/')
+        : 'Não selecionada';
+
+    const entries = [
+        ['Pet', nomePet],
+        ['Serviço', nomeServico],
+        ['Data', dataFormatada],
+        ['Horário', horario]
+    ];
+
+    const list = form.querySelector('[data-review]');
+
+    list.replaceChildren();
+
+    entries.forEach(([titulo, valor]) => {
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+
+        dt.textContent = titulo;
+        dd.textContent = valor || '—';
+
+        list.append(dt, dd);
+    });
+}
+
+function show(focus = true) { sections.forEach((section, i) => { section.hidden = i !== step; }); markers.forEach((m, i) => { if (i === step)
     m.setAttribute('aria-current', 'step');
 else
     m.removeAttribute('aria-current'); }); prev.hidden = step === 0; next.hidden = step === 3; finish.hidden = step !== 3; error.hidden = true; if (step === 3)

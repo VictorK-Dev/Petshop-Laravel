@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\Services;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -73,4 +74,11 @@ class ClienteController extends Controller
         $pets = Client::find(session('cliente_id'))->pets()->where('is_deleted', false)->get();
         return view('cliente.index', compact('pets'));
     }
-}
+
+    public function agendar()
+    {
+        $pets = Client::find(session('cliente_id'))->pets()->where('is_deleted', false)->get();
+        $servicos = Services::where('is_deleted', false)->get();
+        return view('cliente.agendar', compact('pets', 'servicos'));
+    }
+}   
