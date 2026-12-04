@@ -4,18 +4,18 @@
 <head>
 <meta charset="utf-8"/>
 <!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Ficha do animal | PetSpace
   </title>
-<link href="../../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
-<script src="../../js/theme.js">
+<link href="{{ asset('assets/icons/favicon.svg') }}" rel="icon" type="image/svg+xml"/>
+<script src="{{ asset('js/theme.js') }}">
 </script>
-<link href="../../css/tokens.css" rel="stylesheet"/>
-<link href="../../css/base.css" rel="stylesheet"/>
-<link href="../../css/layout.css" rel="stylesheet"/>
-<link href="../../css/pages.css" rel="stylesheet"/>
+<link href="{{ asset('css/tokens.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/base.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/layout.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/pages.css') }}" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" href="#main">
@@ -38,7 +38,7 @@
        Consulta administrativa dos dados e histórico.
       </p>
 </div>
-<div class="stack" data-example="1">
+<div class="stack">
 <section class="surface stack">
 <h2>
         Dados do animal
@@ -73,7 +73,11 @@
           Idade
          </dt>
 <dd>
-          3 anos
+          @if ($pet->age !== null)
+              {{ intdiv((int) $pet->age, 12) }} anos e {{ (int) $pet->age % 12 }} meses
+          @else
+              Não informada
+          @endif
          </dd>
 <dt>
           Peso
@@ -136,65 +140,40 @@
 </tr>
 </thead>
 <tbody>
-<tr data-filter="agendado" data-row="">
-<td>
-            #0001
-           </td>
-<td>
-            Thor
-           </td>
-<td>
-            Banho e tosa
-           </td>
-<td>
-            01/12/2026 · 09h–10h
-           </td>
-<td>
-            R$ 70,00
-           </td>
-<td>
-<span class="status agendado">
-             Agendado
-            </span>
-</td>
-<td>
-<a class="text-link" href="{{route('admin.agendamentos.detalhes')}}?exemplo=0001">
-             Ver detalhes
+@forelse ($pet->agendamentos as $agendamento)
+    @php
+        $status = $agendamento->status ?? ($agendamento->is_completed ? 'concluido' : 'agendado');
+        $statusLabels = [
+            'agendado' => 'Agendado',
+            'em_atendimento' => 'Em atendimento',
+            'concluido' => 'Concluído',
+            'cancelado' => 'Cancelado',
+            'nao_compareceu' => 'Não compareceu',
+        ];
+    @endphp
+    <tr data-filter="{{ $status }}" data-row>
+        <td>#{{ str_pad($agendamento->id, 4, '0', STR_PAD_LEFT) }}</td>
+        <td>{{ $pet->name }}</td>
+        <td>{{ $agendamento->service->name ?? 'Serviço não encontrado' }}</td>
+        <td>{{ $agendamento->start_time->format('d/m/Y') }} · {{ $agendamento->start_time->format('H\h') }}–{{ $agendamento->end_time->format('H\h') }}</td>
+        <td>
+            @if ($agendamento->service)
+                R$ {{ number_format($agendamento->service->price, 2, ',', '.') }}
+            @else
+                —
+            @endif
+        </td>
+        <td><span class="status {{ $status }}">{{ $statusLabels[$status] ?? 'Indefinido' }}</span></td>
+        <td>
+            <a class="text-link" href="{{ route('admin.agendamentos.detalhes', $agendamento->id) }}">
+                Ver detalhes
             </a>
-</td>
-</tr>
-<tr data-filter="concluido" data-row="">
-<td>
-            #0003
-           </td>
-<td>
-            Thor
-           </td>
-<td>
-            Banho
-           </td>
-<td>
-            20/11/2026 · 08h–09h
-           </td>
-<td>
-            R$ 30,00
-           </td>
-<td>
-<span class="status concluido">
-             Concluído
-            </span>
-</td>
-<td>
-<a class="text-link" href="{{route('admin.agendamentos.detalhes')}}?exemplo=0003">
-             Ver detalhes
-            </a>
-</td>
-</tr>
-<tr data-table-empty="" hidden="">
-<td colspan="7">
-            Nenhum resultado encontrado.
-           </td>
-</tr>
+        </td>
+    </tr>
+@empty
+    <tr><td colspan="7">Este animal ainda não possui agendamentos.</td></tr>
+@endforelse
+<tr data-table-empty hidden><td colspan="7">Nenhum resultado encontrado.</td></tr>
 </tbody>
 </table>
 </div>
@@ -224,9 +203,9 @@
     </button>
 </div>
 </dialog>
-<script defer="" src="../../js/main.js">
+<script defer="" src="{{ asset('js/main.js') }}">
 </script>
-<script defer="" src="../../js/example.js">
+<script defer="" src="{{ asset('js/example.js') }}">
 </script>
 </body>
 </html>

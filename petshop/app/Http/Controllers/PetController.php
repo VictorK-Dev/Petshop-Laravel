@@ -97,10 +97,8 @@ class PetController extends Controller
         return view('cliente/pet-editar', compact('pet'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, Pet $pet)
     {
-        $pet = Pet::where('is_deleted', false)->find($id);
-
         if (!$pet) {
             return response()->json([
                 'message' => 'Pet não encontrado!'
@@ -108,18 +106,43 @@ class PetController extends Controller
         }
 
         $validated = $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'species' => 'sometimes|required|string|max:255',
-            'race' => 'sometimes|required|string|max:255',
-            'size' => 'sometimes|required|string|max:255',
-            'age' => 'sometimes|required|string|max:255',
-            'sex' => 'sometimes|required|string|max:255',
+            'name' => 'required|string|max:255',
+            'species' => 'required|string|max:255',
+            'race' => 'required|string|max:255',
+            'size' => 'required|string|max:255',
+            'age_years' => 'required|integer|min:0|max:255',
+            'age_months' => 'nullable|integer|min:0|max:11',
+            'sex' => 'required|string|max:255',
             'weight' => 'nullable|numeric|min:0',
             'observations' => 'nullable|string',
-            'client_id' => 'nullable|exists:client,id',
+        ], [
+            'name.required' => 'O nome do pet é obrigatório.',
+            'species.required' => 'A espécie do pet é obrigatória.',
+            'race.required' => 'A raça do pet é obrigatória.',
+            'size.required' => 'O tamanho do pet é obrigatório.',
+            'age_years.integer' => 'A idade do pet deve ser um número inteiro.',
+            'age_years.min' => 'A idade do pet não pode ser negativa.',
+            'age_months.integer' => 'Os meses de idade do pet devem ser um número inteiro.',
+            'age_months.min' => 'Os meses de idade do pet não podem ser negativos.',
+            'age_months.max' => 'Os meses de idade do pet não podem ser maiores que 11.',
+            'age_years.required' => 'A idade do pet é obrigatória.',
+            'sex.required' => 'O sexo do pet é obrigatório.',
+            'weight.numeric' => 'O peso do pet deve ser um número.',
+            'weight.min' => 'O peso do pet não pode ser negativo.',
         ]);
 
-        $pet->update($validated);
+        $age = $validated['age_years'] * 12 + $validated['age_months'];
+
+        $pet ->update([
+            'name' => $validated['name'],
+            'species' => $validated['species'],
+            'race' => $validated['race'],
+            'size' => $validated['size'],
+            'age' => $age,
+            'sex' => $validated['sex'],
+            'weight' => $validated['weight'],
+            'observations' => $validated['observations'],
+        ]);
 
         return redirect()->route('cliente.pets.index')
             ->with('sucesso', 'Pet atualizado com sucesso!');

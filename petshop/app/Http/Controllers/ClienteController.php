@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\Services;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Agendamentos;
 
 class ClienteController extends Controller
 {
@@ -70,7 +72,62 @@ class ClienteController extends Controller
 
     public function index()
     {
+        $agendamentos = Agendamentos::with([
+            'pet',
+            'service'
+        ])
+        ->where('client_id', session('cliente_id'))
+        ->orderByDesc('start_time')
+        ->get();
         $pets = Client::find(session('cliente_id'))->pets()->where('is_deleted', false)->get();
-        return view('cliente.index', compact('pets'));
+        return view('cliente.index', compact('pets', 'agendamentos'));
     }
-}
+
+    public function agendar()
+    {
+        $pets = Client::find(session('cliente_id'))->pets()->where('is_deleted', false)->get();
+        $servicos = Services::where('is_deleted', false)->get();
+        return view('cliente.agendar', compact('pets', 'servicos'));
+    }
+
+    public function mostrar_agendamentos()
+    {
+        $clienteId = session('cliente_id');
+
+        if (!$clienteId || session('auth_tipo') !== 'cliente') {
+            return redirect()->route('login');
+        }
+
+        $agendamentos = Agendamentos::with([
+            'pet',
+            'service'
+        ])
+        ->where('client_id', $clienteId)
+        ->orderByDesc('start_time')
+        ->get();
+
+        return view('cliente.agendamentos', compact('agendamentos'));
+    }
+
+    public function detalhes_agendamento(Agendamentos $agendamento)
+    {
+        $clienteId = session('cliente_id');
+
+        if (!$clienteId || session('auth_tipo') !== 'cliente') {
+            return redirect()->route('login');
+        }
+
+        // Verifica se o agendamento pertence ao cliente
+        if ($agendamento->client_id != $clienteId) {
+            abort(404);
+        }
+
+        // Carrega os relacionamentos
+        $agendamento->load([
+            'pet',
+            'service'
+        ]);
+
+        return view('cliente.agendamento-detalhes', compact('agendamento'));
+    }
+}   
