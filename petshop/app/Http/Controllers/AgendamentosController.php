@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use App\Models\Agendamentos;
 use App\Models\Pet;
 use App\Models\Services;
@@ -68,7 +67,8 @@ class AgendamentosController extends Controller
         $fim = $inicio->copy()->addMinutes($servico->duration);
 
         // Verifica se existe algum agendamento no mesmo intervalo
-        $conflito = Agendamentos::where('start_time', '<', $fim)
+        $conflito = Agendamentos::where('status', '!=', 'cancelado')
+            ->where('start_time', '<', $fim)
             ->where('end_time', '>', $inicio)
             ->exists();
 
@@ -86,6 +86,7 @@ class AgendamentosController extends Controller
             'start_time' => $inicio,
             'end_time' => $fim,
             'is_completed' => false,
+            'status' => 'agendado',
         ]);
 
         return redirect()

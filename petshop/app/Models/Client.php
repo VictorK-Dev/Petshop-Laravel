@@ -26,6 +26,11 @@ class Client extends Authenticatable
 
     public function pets(): HasMany
     {
-        return $this->hasMany(Pet::class);
+        return $this->hasMany(Pet::class, 'client_id');
+    }
+
+    public function agendamentos(): HasMany
+    {
+        return $this->hasMany(Agendamentos::class, 'client_id');
     }
 }

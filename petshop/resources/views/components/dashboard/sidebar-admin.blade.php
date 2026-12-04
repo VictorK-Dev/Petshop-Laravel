@@ -1,7 +1,7 @@
 <aside class="sidebar" id="sidebar">
 <a aria-label="PetSpace, início" class="brand" href="{{route('index')}}">
-<img alt="PetSpace" class="logo logo-light" height="62" src="{{ $assetPrefix }}assets/logos/petspace-horizontal-claro.svg" width="180"/>
-<img alt="PetSpace" class="logo logo-dark" height="62" src="{{ $assetPrefix }}assets/logos/petspace-horizontal-escuro.svg" width="180"/>
+<img alt="PetSpace" class="logo logo-light" height="62" src="{{ asset('assets/logos/petspace-horizontal-claro.svg') }}" width="180"/>
+<img alt="PetSpace" class="logo logo-dark" height="62" src="{{ asset('assets/logos/petspace-horizontal-escuro.svg') }}" width="180"/>
 </a>
 <div class="sidebar-title">
      Painel administrativo
