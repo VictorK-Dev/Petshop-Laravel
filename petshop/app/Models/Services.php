@@ -10,31 +10,22 @@ class Service extends Model
     protected $table = 'services';
 
     protected $fillable = [
-        'client_id',
-        'pet_id',
-        'start_time',
-        'end_time',
-        'type',
-        'is_completed',
+        'name',
+        'description',
+        'price',
+        'is_deleted',
     ];
 
     protected function casts(): array
     {
         return [
-            'start_time' => 'datetime',
-            'end_time' => 'datetime',
-            'is_completed' => 'boolean',
+            'name' => 'string',
+            'description' => 'text',
+            'price'=> 'float',
+            'is_deleted' => 'boolean',
         ];
     }
 
-    public function client(): BelongsTo
-    {
-        return $this->belongsTo(Client::class, 'client_id');
-    }
 
-    public function pet(): BelongsTo
-    {
-        return $this->belongsTo(Pet::class, 'pet_id');
-    }
 }
 
