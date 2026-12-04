@@ -48,7 +48,7 @@
                             </svg>
                             Pets cadastrados
                         </span>
-                        <strong>2</strong>
+                        <strong>{{ $pets->count() }}</strong>
                     </div>
                     <div class="surface stat">
                         <span class="inline-icon muted">
