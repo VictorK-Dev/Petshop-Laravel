@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PetController;
+use App\Http\Controllers\ServicesController;
 
 /*
 ===================================================================================
@@ -81,9 +82,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     //[SERVICOS]
     Route::prefix('servicos')->name('servicos.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/servicos/detalhes');})->name('detalhes');
         Route::get('/novo', function () {return view('admin/servicos/novo');})->name('novo');
+        Route::post('/novo', [ServicesController::class, 'store'])->name('store');
+        Route::get('/', [ServicesController::class, 'index'])->name('index');
+
+        Route::get('/detalhes', function () {return view('admin/servicos/detalhes');})->name('detalhes');
         Route::get('/editar', function () {return view('admin/servicos/editar');})->name('editar');
-        Route::get('/', function () {return view('admin/servicos/servicos');})->name('index');
     });
 });

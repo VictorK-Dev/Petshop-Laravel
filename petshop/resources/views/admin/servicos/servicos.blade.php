@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Serviços | PetSpace
@@ -29,9 +27,6 @@
 <div class="dash-content">
 @include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
 <div class="page-heading">
 <h1>
        Serviços
@@ -60,22 +55,6 @@
         </label>
 <input data-table-search="records" id="pesquisa" name="pesquisa" placeholder="Digite para pesquisar" type="search"/>
 </div>
-<div class="field">
-<label for="filtro">
-         Filtrar
-        </label>
-<select data-table-filter="" id="filtro" name="filtro">
-<option selected="" value="">
-          Todos
-         </option>
-<option value="ativo">
-          Ativos
-         </option>
-<option value="inativo">
-          Inativos
-         </option>
-</select>
-</div>
 </div>
 <div class="table-wrap">
 <table id="records">
@@ -91,29 +70,22 @@
            Duração
           </th>
 <th scope="col">
-           Situação
-          </th>
-<th scope="col">
            Ações
           </th>
 </tr>
 </thead>
 <tbody>
-<tr data-filter="ativo" data-row="">
+@foreach ($services as $service)
+<tr data-row="">
 <td>
-           Banho
+           {{ $service->name }}
           </td>
 <td>
-           R$ 30,00
+           R$ {{ $service->price }}
           </td>
 <td>
-           60 min
+           {{$service->duration}} min
           </td>
-<td>
-<span class="status">
-            Ativo
-           </span>
-</td>
 <td>
 <div class="table-actions">
 <a class="button secondary" href="{{route('admin.servicos.detalhes')}}?exemplo=1">
@@ -122,111 +94,14 @@
 <a class="button secondary" href="{{route('admin.servicos.editar')}}?exemplo=1">
              Editar
             </a>
-<button class="button ghost" data-confirm="Desativar este registro? Ele deixará de aparecer no catálogo público." type="button">
-             Desativar
-            </button>
 <button class="button danger" data-confirm="Excluir este registro? O servidor verificará vínculos antes de permitir a operação." type="button">
              Excluir
             </button>
 </div>
 </td>
 </tr>
-<tr data-filter="ativo" data-row="">
-<td>
-           Tosa
-          </td>
-<td>
-           R$ 40,00
-          </td>
-<td>
-           60 min
-          </td>
-<td>
-<span class="status">
-            Ativo
-           </span>
-</td>
-<td>
-<div class="table-actions">
-<a class="button secondary" href="{{route('admin.servicos.detalhes')}}?exemplo=2">
-             Ver
-            </a>
-<a class="button secondary" href="{{route('admin.servicos.editar')}}?exemplo=2">
-             Editar
-            </a>
-<button class="button ghost" data-confirm="Desativar este registro? Ele deixará de aparecer no catálogo público." type="button">
-             Desativar
-            </button>
-<button class="button danger" data-confirm="Excluir este registro? O servidor verificará vínculos antes de permitir a operação." type="button">
-             Excluir
-            </button>
-</div>
-</td>
-</tr>
-<tr data-filter="ativo" data-row="">
-<td>
-           Banho e tosa
-          </td>
-<td>
-           R$ 70,00
-          </td>
-<td>
-           60 min
-          </td>
-<td>
-<span class="status">
-            Ativo
-           </span>
-</td>
-<td>
-<div class="table-actions">
-<a class="button secondary" href="{{route('admin.servicos.detalhes')}}?exemplo=3">
-             Ver
-            </a>
-<a class="button secondary" href="{{route('admin.servicos.editar')}}?exemplo=3">
-             Editar
-            </a>
-<button class="button ghost" data-confirm="Desativar este registro? Ele deixará de aparecer no catálogo público." type="button">
-             Desativar
-            </button>
-<button class="button danger" data-confirm="Excluir este registro? O servidor verificará vínculos antes de permitir a operação." type="button">
-             Excluir
-            </button>
-</div>
-</td>
-</tr>
-<tr data-filter="ativo" data-row="">
-<td>
-           Consulta veterinária
-          </td>
-<td>
-           R$ 100,00
-          </td>
-<td>
-           60 min
-          </td>
-<td>
-<span class="status">
-            Ativo
-           </span>
-</td>
-<td>
-<div class="table-actions">
-<a class="button secondary" href="{{route('admin.servicos.detalhes')}}?exemplo=4">
-             Ver
-            </a>
-<a class="button secondary" href="{{route('admin.servicos.editar')}}?exemplo=4">
-             Editar
-            </a>
-<button class="button ghost" data-confirm="Desativar este registro? Ele deixará de aparecer no catálogo público." type="button">
-             Desativar
-            </button>
-<button class="button danger" data-confirm="Excluir este registro? O servidor verificará vínculos antes de permitir a operação." type="button">
-             Excluir
-            </button>
-</div>
-</td>
-</tr>
+@endforeach
+
 <tr data-table-empty="" hidden="">
 <td colspan="5">
            Nenhum resultado encontrado.
