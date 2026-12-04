@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Employee;
 use Illuminate\Support\Facades\Hash;
-use App\Http\Controllers\ServicesController;
+use App\Models\Employee;
 use App\Models\Client;
 use App\Models\Pet;
-use \App\Models\Services;
+use App\Models\Services;
+use App\Models\Agendamentos;
 
 class AdminController extends Controller
 {
@@ -18,8 +18,31 @@ class AdminController extends Controller
         $clientesCount = Client::count();
         $animaisCount = Pet::where('is_deleted', false)->count();
 
-        return view('admin.index', compact('clientesCount', 'animaisCount', 'servicosCount'));
+        $agendamentosHojeCount = Agendamentos::whereDate('start_time', today())
+            ->whereNotIn('status', ['cancelado', 'nao_compareceu'])
+            ->count();
+
+        $proximosQuery = Agendamentos::with(['client', 'pet', 'service'])
+            ->where('start_time', '>=', now())
+            ->whereNotIn('status', ['cancelado', 'nao_compareceu', 'concluido']);
+
+        $proximosAgendamentosCount = (clone $proximosQuery)->count();
+
+        $proximosAgendamentos = $proximosQuery
+            ->orderBy('start_time')
+            ->take(5)
+            ->get();
+
+        return view('admin.index', compact(
+            'clientesCount',
+            'animaisCount',
+            'servicosCount',
+            'agendamentosHojeCount',
+            'proximosAgendamentosCount',
+            'proximosAgendamentos'
+        ));
     }
+
     public function cadastro(Request $request)
     {
         $dados = $request->validate([
@@ -90,9 +113,46 @@ class AdminController extends Controller
         return redirect()->route('admin.index');
     }
 
+    public function ListarAgendamentos()
+    {
+        $agendamentos = Agendamentos::with(['client', 'pet', 'service'])
+            ->orderByDesc('start_time')
+            ->get();
+
+        return view('admin.agendamentos', compact('agendamentos'));
+    }
+
+    public function DetalhesAgendamento(Agendamentos $agendamento)
+    {
+        $agendamento->load(['client', 'pet', 'service']);
+
+        return view('admin.agendamento-detalhes', compact('agendamento'));
+    }
+
+    public function AtualizarStatusAgendamento(Request $request, Agendamentos $agendamento)
+    {
+        $dados = $request->validate([
+            'status' => [
+                'required',
+                'string',
+                'in:agendado,em_atendimento,concluido,cancelado,nao_compareceu',
+            ],
+        ]);
+
+        $agendamento->update([
+            'status' => $dados['status'],
+            'is_completed' => $dados['status'] === 'concluido',
+        ]);
+
+        return redirect()
+            ->route('admin.agendamentos.detalhes', $agendamento)
+            ->with('sucesso', 'Status do agendamento atualizado com sucesso!');
+    }
+
     public function ListarClientes()
     {
         $clientes = Client::all();
+
         return view('admin/clientes', compact('clientes'));
     }
 
@@ -100,22 +160,32 @@ class AdminController extends Controller
     {
         $cliente->load([
             'pets' => function ($query) {
-                $query->where('is_deleted', false)
-                    ->orderBy('name');
-            }
+                $query->where('is_deleted', false)->orderBy('name');
+            },
+            'agendamentos' => function ($query) {
+                $query->with(['pet', 'service'])->orderByDesc('start_time');
+            },
         ]);
+
         return view('admin/cliente-detalhes', compact('cliente'));
     }
 
     public function ListarAnimais()
     {
-        $pets = Pet::where('is_deleted', false)->get();
+        $pets = Pet::where('is_deleted', false)->with('client')->get();
+
         return view('admin/animais', compact('pets'));
     }
 
     public function DetalhesPet(Pet $pet)
     {
-        $pet->load(['client']);
+        $pet->load([
+            'client',
+            'agendamentos' => function ($query) {
+                $query->with(['client', 'service'])->orderByDesc('start_time');
+            },
+        ]);
+
         return view('admin/animal-detalhes', compact('pet'));
     }
 }

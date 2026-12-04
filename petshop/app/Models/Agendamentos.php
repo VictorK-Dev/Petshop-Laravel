@@ -18,6 +18,7 @@ class Agendamentos extends Model
         'start_time',
         'end_time',
         'is_completed',
+        'status',
     ];
 
     protected function casts(): array

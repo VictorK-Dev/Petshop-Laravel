@@ -71,8 +71,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     //[AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/agendamento-detalhes');})->name('detalhes');
-        Route::get('/', function () {return view('admin/agendamentos');})->name('index');
+        Route::get('/', [AdminController::class, 'ListarAgendamentos'])->name('index');
+        Route::get('/detalhes/{agendamento}', [AdminController::class, 'DetalhesAgendamento'])
+            ->whereNumber('agendamento')
+            ->name('detalhes');
+        Route::patch('/{agendamento}/status', [AdminController::class, 'AtualizarStatusAgendamento'])
+            ->whereNumber('agendamento')
+            ->name('status');
     });
 
     //[ANIMAIS]

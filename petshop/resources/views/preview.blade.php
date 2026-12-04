@@ -192,7 +192,7 @@
        admin/index
 </a>
 <h4>Agendamentos</h4>
-<a class="text-link" href="{{ route('admin.agendamentos.detalhes') }}">
+<a class="text-link" href="{{ route('admin.agendamentos.index') }}">
         admin/agendamento-detalhes
        </a>
 <a class="text-link" href="{{ route('admin.agendamentos.index') }}">
