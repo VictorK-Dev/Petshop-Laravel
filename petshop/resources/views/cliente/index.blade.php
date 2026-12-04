@@ -3,8 +3,6 @@
 <html lang="pt-BR">
     <head>
         <meta charset="utf-8"/>
-        <!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-        <meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
         <meta content="width=device-width, initial-scale=1" name="viewport"/>
         <title> Visão geral | PetSpace</title>
         <link href="../../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>

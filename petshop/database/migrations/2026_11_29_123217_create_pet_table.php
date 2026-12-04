@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('species');
             $table->string('race');
             $table->string('size');
-            $table->string('age');
+            $table->integer('age');
             $table->string('sex');
             $table->float('weight',2)->default(0.00);
             $table->string('observations')->default('Não possui Observações.');

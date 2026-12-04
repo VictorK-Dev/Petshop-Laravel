@@ -37,7 +37,7 @@ ROTAS DO CLIENTE
 ================================================================================
 */
 Route::prefix('cliente')->name('cliente.')->group(function () {
-    Route::get('/', function () {return view('cliente/index');})->name('index');
+    Route::get('/',[ClienteController::class, 'index'])->name('index');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
         Route::get('/detalhes', function () {return view('cliente/agendamento-detalhes');})->name('detalhes');
