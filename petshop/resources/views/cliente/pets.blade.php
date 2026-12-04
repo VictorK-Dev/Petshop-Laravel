@@ -80,12 +80,16 @@
 </svg>
           Editar
          </a>
-<button aria-label="Excluir" class="button danger" data-confirm="Excluir o pet {{ $pet->name }}? O histórico deverá ser preservado." type="button">
+<form action="{{ route('cliente.pets.destroy', $pet) }}" method="POST" onsubmit="return confirm ('Excluir o pet {{ $pet->name }}? O histórico deverá ser preservado.')">
+@csrf
+@method('DELETE')
+<button aria-label="Excluir" class="button danger" type="submit">
 <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
 <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7">
 </path>
 </svg>
 </button>
+</form>
 </div>
 <a class="button primary full" href="{{route('cliente.agendamentos.agendar', $pet)}}">
          Agendar serviço
