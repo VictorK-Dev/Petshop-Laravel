@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Middleware\VerificaSessao;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
@@ -39,6 +40,9 @@ ROTAS DO CLIENTE
 */
 Route::prefix('cliente')->name('cliente.')->middleware(VerificaSessao::class . ':client')->group(function () {
 
+    //[LOGOUT GERAL - CLIENTE]
+    Route::post('/logout', [AuthController::class, 'logout'])->defaults('tipo', 'client')->name('logout');
+
     Route::get('/',[ClienteController::class, 'index'])->name('index');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
@@ -59,6 +63,8 @@ Route::prefix('cliente')->name('cliente.')->middleware(VerificaSessao::class . '
         Route::get('/novo', function () {return view('cliente/pet-novo');})->name('novo');
         Route::get('/', function () {return view('cliente/pets');})->name('index');
         Route::resource('/', PetController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+
+
     });
 });
 /*
@@ -68,6 +74,8 @@ ROTAS DO FUNCIONARIO/ADMIN
 */
 Route::prefix('admin')->name('admin.')->middleware(VerificaSessao::class . ':employee')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
+
+    Route::post('/logout', [AuthController::class, 'logout'])->defaults('tipo', 'admin')->name('logout');
 
     //[AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
