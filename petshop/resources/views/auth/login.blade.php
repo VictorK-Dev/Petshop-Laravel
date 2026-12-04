@@ -78,6 +78,10 @@
     <div class="notice" role="status">{{ session('status') }}</div>
 @endif
 
+@if (session('error'))
+    <div class="notice" role="status">{{ session('error') }}</div>
+@endif
+
 <div class="auth-fields stack">
 <div aria-label="Tipo de conta" class="tabs" data-role-tabs data-role-mode="panels" data-initial-role="{{ old('tipo_conta', 'cliente') }}" role="tablist">
 <button aria-controls="panel-cliente" aria-selected="true" data-role-tab="cliente" id="tab-cliente" role="tab" type="button">
@@ -108,7 +112,7 @@
 
                 <input autocomplete="email" id="login-cliente-email" name="email" required="" type="email"/>
         </div>
-                
+
         <div class="field">
                 <label for="login-cliente-password">
                         Senha *
@@ -119,7 +123,7 @@
                         <button aria-label="Mostrar senha" aria-pressed="false" class="icon-button password-toggle" data-password-toggle="login-cliente-password" title="Mostrar senha" type="button"><svg aria-hidden="true" class="icon" data-eye-open="" viewbox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg aria-hidden="true" class="icon" data-eye-closed="" hidden="" viewbox="0 0 24 24"><path d="m3 3 18 18"></path><path d="M10.6 10.7a3 3 0 0 0 4 4"></path><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.9 0 9.5 7 9.5 7a18.8 18.8 0 0 1-3.2 4.2"></path><path d="M6.6 6.6C4.2 8.1 2.5 12 2.5 12s3.6 6.5 9.5 6.5a10.6 10.6 0 0 0 3-.4"></path></svg><span class="sr-only" data-password-label="">Mostrar senha</span></button>
                 </div>
         </div>
-        
+
         <div class="form-actions">
                 <button class="button primary" type="submit">
                         Entrar

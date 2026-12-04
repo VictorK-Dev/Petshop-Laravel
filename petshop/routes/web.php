@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Middleware\VerificaSessao;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
@@ -36,7 +37,8 @@ Route::post('/funcionario/login', [AdminController::class, 'login'])->name('func
 ROTAS DO CLIENTE
 ================================================================================
 */
-Route::prefix('cliente')->name('cliente.')->group(function () {
+Route::prefix('cliente')->name('cliente.')->middleware(VerificaSessao::class . ':client')->group(function () {
+
     Route::get('/',[ClienteController::class, 'index'])->name('index');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
@@ -64,7 +66,7 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
 ROTAS DO FUNCIONARIO/ADMIN
 ================================================================================
 */
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(VerificaSessao::class . ':employee')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
 
     //[AGENDAMENTOS]

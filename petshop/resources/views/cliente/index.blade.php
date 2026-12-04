@@ -29,7 +29,7 @@
                     @elseif (session('status'))
                         {{ session('status') }}
                     @else
-                        Seja Bem Vindo ao PetSpace
+                        Seja Bem Vindo ao PetSpace.
                     @endif
                 </p>
                 <div class="page-heading">
@@ -152,7 +152,7 @@
                                             {{ $pet->species }}
                                         </p>
                                         <p>
-                                            {{ (($pet->age %12) -($pet->age))/12  }} anos e {{ $pet->age %12 }} meses
+                                            {{ (($pet->age)-($pet->age %12))/12  }} anos e {{ $pet->age %12 }} meses
                                         </p>
 
                                         <div class="cluster">
