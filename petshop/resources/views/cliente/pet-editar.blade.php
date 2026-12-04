@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Editar pet | PetSpace
@@ -40,112 +38,124 @@
        Preencha os dados do animal. Os campos com * são obrigatórios.
       </p>
 </div>
-<form class="surface stack" data-laravel-action="/cliente/pets/{id}" data-laravel-method="PATCH" data-preview-form="" enctype="multipart/form-data" method="post">
+<form class="surface stack" action="{{ route('cliente.pets.update', $pet) }}" method="post">
 <div class="form-grid">
 <div class="field">
+@csrf
+@method('PUT')
 <label for="nome">
          Nome do pet *
         </label>
-<input id="nome" name="nome" required="" type="text" value="Thor"/>
+<input id="nome" name="name" required="" type="text" value="{{ old('name', $pet->name) }}"/>
 </div>
 <div class="field">
 <label for="especie">
          Espécie *
         </label>
-<select id="especie" name="especie" required="">
-<option value="">
-          Selecione
-         </option>
-<option selected="" value="cachorro">
-          Cachorros
-         </option>
-<option value="gato">
-          Gatos
-         </option>
-<option value="ave">
-          Aves
-         </option>
-<option value="peixe">
-          Peixes
-         </option>
-<option value="roedor">
-          Roedores
-         </option>
-<option value="reptil">
-          Répteis
-         </option>
-<option value="outros">
-          Outros
-         </option>
+<select id="especie" name="species" required>
+    <option value="">Selecione</option>
+
+    <option value="cachorro" @selected(old('species', $pet->species) == 'cachorro')>
+        Cachorros
+    </option>
+
+    <option value="gato" @selected(old('species', $pet->species) == 'gato')>
+        Gatos
+    </option>
+
+    <option value="ave" @selected(old('species', $pet->species) == 'ave')>
+        Aves
+    </option>
+
+    <option value="peixe" @selected(old('species', $pet->species) == 'peixe')>
+        Peixes
+    </option>
+
+    <option value="roedor" @selected(old('species', $pet->species) == 'roedor')>
+        Roedores
+    </option>
+
+    <option value="reptil" @selected(old('species', $pet->species) == 'reptil')>
+        Répteis
+    </option>
+
+    <option value="outros" @selected(old('species', $pet->species) == 'outros')>
+        Outros
+    </option>
 </select>
 </div>
 <div class="field">
 <label for="raca">
          Raça
         </label>
-<input id="raca" name="raca" type="text" value="Golden Retriever"/>
+<input id="raca" name="race" type="text" value="{{ old('race', $pet->race) }}"/>
 </div>
 <div class="field">
 <label for="sexo">
          Sexo *
         </label>
-<select id="sexo" name="sexo" required="">
-<option value="">
-          Selecione
-         </option>
-<option selected="" value="macho">
-          Macho
-         </option>
-<option value="femea">
-          Fêmea
-         </option>
-<option value="nao_informado">
-          Não informado
-         </option>
+<select id="sexo" name="sex" required>
+    <option value="">Selecione</option>
+
+    <option value="macho" @selected(old('sex', $pet->sex) == 'macho')>
+        Macho
+    </option>
+
+    <option value="femea" @selected(old('sex', $pet->sex) == 'femea')>
+        Fêmea
+    </option>
+
+    <option value="nao_informado" @selected(old('sex', $pet->sex) == 'nao_informado')>
+        Não informado
+    </option>
 </select>
 </div>
 <div class="field">
 <label for="idade_anos">
          Idade (anos)
         </label>
-<input id="idade_anos" min="0" name="idade_anos" step="1" type="number" value="3"/>
+<input id="idade_anos" min="0" name="age_years" step="1" type="number" value="{{ old('age_years', floor(($pet->age)/12)) }}"/>
 </div>
 <div class="field">
 <label for="idade_meses">
          Idade (meses)
         </label>
-<input id="idade_meses" max="11" min="0" name="idade_meses" step="1" type="number"/>
+<input id="idade_meses" max="11" min="0" name="age_months" step="1" type="number" value="{{ old('age_months', $pet->age %12) }}"/>
 </div>
 <div class="field">
 <label for="peso_kg">
          Peso (kg)
         </label>
-<input id="peso_kg" min="0.01" name="peso_kg" step="0.01" type="number" value="28"/>
+<input id="peso_kg" min="0.01" name="weight" step="0.01" type="number" value="{{ old('weight', $pet->weight) }}"/>
 </div>
 <div class="field">
 <label for="porte">
          Porte
         </label>
-<select id="porte" name="porte">
-<option value="">
-          Selecione
-         </option>
-<option value="pequeno">
-          Pequeno
-         </option>
-<option value="medio">
-          Médio
-         </option>
-<option selected="" value="grande">
-          Grande
-         </option>
+<select id="porte" name="size">
+    <option value="">Selecione</option>
+
+    <option value="pequeno" @selected(old('size', $pet->size) == 'pequeno')>
+        Pequeno
+    </option>
+
+    <option value="medio" @selected(old('size', $pet->size) == 'medio')>
+        Médio
+    </option>
+
+    <option value="grande" @selected(old('size', $pet->size) == 'grande')>
+        Grande
+    </option>
 </select>
 </div>
 <div class="field span">
 <label for="observacoes">
          Observações
         </label>
-<textarea id="observacoes" name="observacoes"></textarea>
+<textarea
+    id="observacoes"
+    name="observations"
+>{{ old('observations', $pet->observations) }}</textarea>
 </div>
 </div>
 <div class="notice" data-form-result="" hidden="" role="status" tabindex="-1">

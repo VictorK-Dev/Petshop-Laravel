@@ -58,7 +58,7 @@
                             </svg>
                             Próximos atendimentos
                         </span>
-                    <strong>2</strong>
+                    <strong>{{ $agendamentos->where('is_completed', false)->count() }}</strong>
                     </div>
                     <div class="surface stat">
                         <span class="inline-icon muted">
@@ -68,7 +68,7 @@
                             </svg>
                             Atendimentos concluídos
                         </span>
-                        <strong>1</strong>
+                        <strong>{{ $agendamentos->where('is_completed', true)->count() }}</strong>
                     </div>
                 </div>
                 <div class="stack">
@@ -88,36 +88,38 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @foreach ($agendamentos as $agendamento)
+                                    @php
+                                    $status = $agendamento->is_completed
+                                        ? 'concluido'
+                                        : 'agendado';
+
+                                    $nomeStatus = $agendamento->is_completed
+                                        ? 'Concluído'
+                                        : 'Agendado';
+                                @endphp
                                     <tr data-filter="agendado" data-row="">
-                                        <td>#0001</td>
-                                        <td>Thor</td>
-                                        <td>Banho e tosa</td>
-                                        <td>01/12/2026 · 09h–10h</td>
-                                        <td>R$ 70,00</td>
+                                        <td>{{ $agendamento->id }}</td>
+                                        <td>{{ $agendamento->pet->name }}</td>
+                                        <td>{{ $agendamento->service->name }}</td>
+                                        <td> {{ $agendamento->start_time->format('d/m/Y') }}
+                                        ·
+                                        {{ $agendamento->start_time->format('H\h') }}
+                                        –
+                                        {{ $agendamento->end_time->format('H\h') }}</td>
+                                        <td>R$ {{ number_format($agendamento->valor, 2, ',', '.') }}</td>
                                         <td>
-                                            <span class="status agendado">Agendado</span>
+                                            <span class="status {{ $status }}">
+                                            {{ $nomeStatus }}
+                                        </span>
                                         </td>
                                         <td>
-                                            <a class="text-link" href="{{route('cliente.agendamentos.detalhes')}}?exemplo=0002">
+                                            <a class="text-link" href="{{route('cliente.agendamentos.detalhes', $agendamento)}}">
                                                 Ver detalhes
                                             </a>
                                         </td>
                                     </tr>
-                                    <tr data-filter="agendado" data-row="">
-                                        <td>#0002</td>
-                                        <td>Luna</td>
-                                        <td>Consulta veterinária</td>
-                                        <td>03/12/2026 · 14h–15h</td>
-                                        <td>R$ 100,00</td>
-                                        <td>
-                                            <span class="status agendado">Agendado</span>
-                                        </td>
-                                        <td>
-                                            <a class="text-link" href="{{route('cliente.agendamentos.detalhes')}}?exemplo=0002">
-                                                Ver detalhes
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    @endforeach
                                     <tr data-table-empty="" hidden="">
                                         <td colspan="7">Nenhum resultado encontrado.</td>
                                     </tr>
@@ -152,7 +154,7 @@
                                             {{ $pet->species }}
                                         </p>
                                         <p>
-                                            {{ (($pet->age %12) -($pet->age))/12  }} anos e {{ $pet->age %12 }} meses
+                                            {{ floor($pet->age/12) }} anos e {{ $pet->age %12 }} meses
                                         </p>
 
                                         <div class="cluster">
