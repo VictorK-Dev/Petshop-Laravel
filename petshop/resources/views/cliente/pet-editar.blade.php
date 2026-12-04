@@ -9,13 +9,13 @@
 <title>
    Editar pet | PetSpace
   </title>
-<link href="../../assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
-<script src="../../js/theme.js">
+<link href="{{ asset('assets/icons/favicon.svg') }}" rel="icon" type="image/svg+xml"/>
+<script src="{{ asset('js/theme.js') }}">
 </script>
-<link href="../../css/tokens.css" rel="stylesheet"/>
-<link href="../../css/base.css" rel="stylesheet"/>
-<link href="../../css/layout.css" rel="stylesheet"/>
-<link href="../../css/pages.css" rel="stylesheet"/>
+<link href="{{ asset('css/tokens.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/base.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/layout.css') }}" rel="stylesheet"/>
+<link href="{{ asset('css/pages.css') }}" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" href="#main">
@@ -23,7 +23,7 @@
   </a>
 <!-- Navegação do painel e conteúdo -->
 <div class="dashboard">
-@include('components.dashboard.sidebar-cliente', ['assetPrefix' => '../../'])
+@include('components.dashboard.sidebar-cliente', ['assetPrefix' => '../../../../'])
 <button aria-label="Fechar menu" class="overlay" type="button">
 </button>
 <div class="dash-content">
@@ -141,13 +141,6 @@
          </option>
 </select>
 </div>
-<div class="field">
-<label for="foto">
-         Fotografia (opcional)
-        </label>
-<input accept="image/jpeg,image/png,image/webp" data-image-preview="preview-foto" id="foto" name="foto" type="file"/>
-</div>
-<img alt="Prévia do arquivo selecionado" class="preview-photo" hidden="" id="preview-foto"/>
 <div class="field span">
 <label for="observacoes">
          Observações
@@ -190,9 +183,9 @@
     </button>
 </div>
 </dialog>
-<script defer="" src="../../js/main.js">
+<script defer="" src="{{ asset('js/main.js') }}">
 </script>
-<script defer="" src="../../js/example.js">
+<script defer="" src="{{ asset('js/example.js') }}">
 </script>
 </body>
 </html>

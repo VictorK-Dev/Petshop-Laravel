@@ -87,10 +87,17 @@ class PetController extends Controller
         return view('cliente.pets.index', compact('pets'));
     }
 
-    /**
-     * Atualizar os dados de um pet.
-     */
-    public function update(Request $request, string $id): JsonResponse
+    public function show(Pet $pet)
+    {
+        return view('cliente/pet-detalhes', compact('pet'));
+    }
+
+    public function editar(Pet $pet)
+    {
+        return view('cliente/pet-editar', compact('pet'));
+    }
+
+    public function update(Request $request, string $id)
     {
         $pet = Pet::where('is_deleted', false)->find($id);
 
@@ -114,19 +121,15 @@ class PetController extends Controller
 
         $pet->update($validated);
 
-        return response()->json([
-            'message' => 'Pet atualizado com sucesso!',
-            'pet' => $pet->fresh()
-        ], 200);
+        return redirect()->route('cliente.pets.index')
+            ->with('sucesso', 'Pet atualizado com sucesso!');
     }
 
     /**
      * Excluir um pet (exclusão lógica).
      */
-    public function destroy(string $id): JsonResponse
+    public function destroy(Pet $pet)
     {
-        $pet = Pet::where('is_deleted', false)->find($id);
-
         if (!$pet) {
             return response()->json([
                 'message' => 'Pet não encontrado!'
@@ -137,8 +140,7 @@ class PetController extends Controller
             'is_deleted' => true
         ]);
 
-        return response()->json([
-            'message' => 'Pet excluído com sucesso!'
-        ], 200);
+        return redirect()->route('cliente.pets.index')
+            ->with('sucesso', 'Pet excluído com sucesso!');
     }
 }

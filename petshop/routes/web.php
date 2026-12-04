@@ -47,6 +47,11 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
     });
     //[AREA DO CLIENTE - PETS]
     Route::prefix('pets')->name('pets.')->group(function () {
+        Route::get('/detalhes/{pet}', [PetController::class, 'show'])->whereNumber('pet')->name('detalhes');
+        Route::get('/editar/{pet}', [PetController::class, 'editar'])->whereNumber('pet')->name('editar');
+        Route::put('/editar/{pet}', [PetController::class, 'update'])->whereNumber('pet')->name('update');
+        Route::delete('/{pet}', [PetController::class, 'destroy'])->whereNumber('pet')->name('destroy');
+
         Route::get('/detalhes', function () {return view('cliente/pet-detalhes');})->name('detalhes');
         Route::get('/editar', function () {return view('cliente/pet-editar');})->name('editar');
         Route::get('/novo', function () {return view('cliente/pet-novo');})->name('novo');
