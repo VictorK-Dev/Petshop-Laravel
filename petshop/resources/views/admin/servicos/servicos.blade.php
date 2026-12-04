@@ -88,15 +88,24 @@
           </td>
 <td>
 <div class="table-actions">
-<a class="button secondary" href="{{route('admin.servicos.detalhes')}}?exemplo=1">
+<a class="button secondary" href="{{route('admin.servicos.detalhes', $service)}}">
              Ver
             </a>
-<a class="button secondary" href="{{route('admin.servicos.editar')}}?exemplo=1">
+<a class="button secondary" href="{{route('admin.servicos.editar', $service)}}">
              Editar
             </a>
-<button class="button danger" data-confirm="Excluir este registro? O servidor verificará vínculos antes de permitir a operação." type="button">
-             Excluir
-            </button>
+<form action="{{ route('admin.servicos.destroy', $service->id) }}"
+      method="POST"
+      onsubmit="return confirm('Tem certeza que deseja excluir este serviço?')">
+
+    @csrf
+    @method('DELETE')
+
+    <button type="submit" class="button danger">
+        Excluir
+    </button>
+
+</form>
 </div>
 </td>
 </tr>

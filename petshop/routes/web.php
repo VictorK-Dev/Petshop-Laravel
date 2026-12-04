@@ -85,8 +85,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/novo', function () {return view('admin/servicos/novo');})->name('novo');
         Route::post('/novo', [ServicesController::class, 'store'])->name('store');
         Route::get('/', [ServicesController::class, 'index'])->name('index');
-
-        Route::get('/detalhes', function () {return view('admin/servicos/detalhes');})->name('detalhes');
-        Route::get('/editar', function () {return view('admin/servicos/editar');})->name('editar');
+        Route::get('/detalhes/{service}', [ServicesController::class, 'show'])->whereNumber('service')->name('detalhes');
+        Route::get('/editar/{service}', [ServicesController::class, 'editar'])->whereNumber('service')->name('editar');
+        Route::put('/editar/{service}', [ServicesController::class, 'update'])->whereNumber('service')->name('update');
+        Route::delete('/{service}', [ServicesController::class, 'destroy'])->whereNumber('service')->name('destroy');
     });
 });

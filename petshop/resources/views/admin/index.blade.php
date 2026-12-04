@@ -128,7 +128,7 @@
         Serviços disponíveis
        </span>
 <strong>
-        4
+        {{ $servicosCount }}
        </strong>
 </div>
 </div>

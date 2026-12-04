@@ -8,15 +8,17 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\ServicesController;
 use App\Models\Client;
 use App\Models\Pet;
+use \App\Models\Services;
 
 class AdminController extends Controller
 {
     public function index()
     {
+        $servicosCount = Services::where('is_deleted', false)->count();
         $clientesCount = Client::count();
         $animaisCount = Pet::where('is_deleted', false)->count();
 
-        return view('admin.index', compact('clientesCount', 'animaisCount'));
+        return view('admin.index', compact('clientesCount', 'animaisCount', 'servicosCount'));
     }
     public function cadastro(Request $request)
     {
@@ -115,11 +117,5 @@ class AdminController extends Controller
     {
         $pet->load(['client']);
         return view('admin/animal-detalhes', compact('pet'));
-    }
-
-    public function excluirServico($id)
-    {
-        $serviceController = new ServicesController();
-        return $serviceController->excluir($id);
     }
 }
