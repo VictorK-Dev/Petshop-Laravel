@@ -41,8 +41,8 @@ Route::prefix('cliente')->name('cliente.')->group(function () {
     Route::get('/',[ClienteController::class, 'index'])->name('index');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
-        Route::get('/detalhes', function () {return view('cliente/agendamento-detalhes');})->name('detalhes');
-        Route::get('/', function () {return view('cliente/agendamentos');})->name('index');
+        Route::get('/detalhes/{agendamento}', [ClienteController::class, 'detalhes_agendamento'])->whereNumber('agendamento')->name('detalhes');
+        Route::get('/', [ClienteController::class, 'mostrar_agendamentos'])->name('index');
         Route::get('/agendar', [ClienteController::class, 'agendar'])->name('agendar');
         Route::post('/agendar', [AgendamentosController::class, 'store'])->name('store');
         Route::get('/reagendar', function () {return view('cliente/reagendar');})->name('reagendar');
