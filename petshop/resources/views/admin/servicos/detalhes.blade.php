@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Detalhes de serviço | PetSpace
@@ -29,9 +27,6 @@
 <div class="dash-content">
 @include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
 <div class="page-heading">
 <h1>
        Detalhes de serviço
@@ -40,155 +35,34 @@
        Visualize as informações do registro.
       </p>
 </div>
-<section class="surface stack" data-example="1">
-<img alt="" class="preview-photo" height="280" loading="lazy" src="../../../assets/images/fotos/banho.jpg" width="400"/>
+<section class="surface stack">
 <dl class="data-list">
 <dt>
         Nome
        </dt>
 <dd>
-        Banho
-       </dd>
-<dt>
-        Situação
-       </dt>
-<dd>
-        Ativo
+        {{ $service->name }}
        </dd>
 <dt>
         Descrição
        </dt>
 <dd>
-        Higienização e secagem do pet.
+        {{ $service->description }}
        </dd>
 <dt>
         Preço
        </dt>
 <dd>
-        R$ 30,00
+        R$ {{ number_format($service->price, 2, ',', '.') }}
        </dd>
 <dt>
         Duração
        </dt>
 <dd>
-        60 minutos
+        {{ $service->duration }} minutos
        </dd>
 </dl>
-<a class="button primary" href="{{route('admin.servicos.editar')}}?exemplo=1">
-       Editar
-      </a>
-</section>
-<section class="surface stack" data-example="2" hidden="">
-<img alt="" class="preview-photo" height="280" loading="lazy" src="../../../assets/images/fotos/tosa.jpg" width="400"/>
-<dl class="data-list">
-<dt>
-        Nome
-       </dt>
-<dd>
-        Tosa
-       </dd>
-<dt>
-        Situação
-       </dt>
-<dd>
-        Ativo
-       </dd>
-<dt>
-        Descrição
-       </dt>
-<dd>
-        Corte e manutenção da pelagem.
-       </dd>
-<dt>
-        Preço
-       </dt>
-<dd>
-        R$ 40,00
-       </dd>
-<dt>
-        Duração
-       </dt>
-<dd>
-        60 minutos
-       </dd>
-</dl>
-<a class="button primary" href="{{route('admin.servicos.editar')}}?exemplo=2">
-       Editar
-      </a>
-</section>
-<section class="surface stack" data-example="3" hidden="">
-<img alt="" class="preview-photo" height="280" loading="lazy" src="../../../assets/images/fotos/banho-tosa.jpg" width="400"/>
-<dl class="data-list">
-<dt>
-        Nome
-       </dt>
-<dd>
-        Banho e tosa
-       </dd>
-<dt>
-        Situação
-       </dt>
-<dd>
-        Ativo
-       </dd>
-<dt>
-        Descrição
-       </dt>
-<dd>
-        Higienização e cuidados com a pelagem.
-       </dd>
-<dt>
-        Preço
-       </dt>
-<dd>
-        R$ 70,00
-       </dd>
-<dt>
-        Duração
-       </dt>
-<dd>
-        60 minutos
-       </dd>
-</dl>
-<a class="button primary" href="{{route('admin.servicos.editar')}}?exemplo=3">
-       Editar
-      </a>
-</section>
-<section class="surface stack" data-example="4" hidden="">
-<img alt="" class="preview-photo" height="280" loading="lazy" src="../../../assets/images/fotos/consulta.jpg" width="400"/>
-<dl class="data-list">
-<dt>
-        Nome
-       </dt>
-<dd>
-        Consulta veterinária
-       </dd>
-<dt>
-        Situação
-       </dt>
-<dd>
-        Ativo
-       </dd>
-<dt>
-        Descrição
-       </dt>
-<dd>
-        Avaliação de saúde e orientação veterinária.
-       </dd>
-<dt>
-        Preço
-       </dt>
-<dd>
-        R$ 100,00
-       </dd>
-<dt>
-        Duração
-       </dt>
-<dd>
-        60 minutos
-       </dd>
-</dl>
-<a class="button primary" href="{{route('admin.servicos.editar')}}?exemplo=4">
+<a class="button primary" href="{{route('admin.servicos.editar', $service)}}">
        Editar
       </a>
 </section>

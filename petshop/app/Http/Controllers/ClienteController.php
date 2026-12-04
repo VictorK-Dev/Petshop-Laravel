@@ -67,4 +67,10 @@ class ClienteController extends Controller
 
         return redirect()->route('cliente.index');
     }
+
+    public function index()
+    {
+        $pets = Client::find(session('cliente_id'))->pets()->where('is_deleted', false)->get();
+        return view('cliente.index', compact('pets'));
+    }
 }

@@ -3,8 +3,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-<!-- Bloqueio de envio nesta prévia estática; remover ao integrar ao Laravel. -->
-<meta content="form-action 'none'" http-equiv="Content-Security-Policy"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>
    Cadastrar serviço | PetSpace
@@ -29,9 +27,7 @@
 <div class="dash-content">
 @include('components.dashboard.topbar-admin')
 <main class="dash-main" id="main">
-<p class="preview-note" style="margin-bottom:18px">
-      Prévia de interface · registros ilustrativos, sem sessão ou banco de dados.
-     </p>
+
 <div class="page-heading">
 <h1>
        Cadastrar serviço
@@ -40,43 +36,42 @@
        Preencha os dados do novo registro.
       </p>
 </div>
-<form class="surface stack" data-laravel-action="/admin/servicos" data-laravel-method="POST" data-preview-form="" enctype="multipart/form-data" method="post">
+<form class="surface stack" action="{{ route('admin.servicos.store') }}" method="post">
+@csrf
 <div class="form-grid">
 <div class="field">
+@if ($errors->any())
+    <div class="error-messages">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 <label for="nome">
          Nome *
         </label>
-<input id="nome" name="nome" required="" type="text"/>
+<input id="nome" name="name" required="" type="text"/>
 </div>
 <div class="field span">
 <label for="descricao">
          Descrição *
         </label>
-<textarea id="descricao" name="descricao" required=""></textarea>
+<textarea id="descricao" name="description" required=""></textarea>
 </div>
-<div class="field">
-<label for="imagem">
-         Imagem do serviço *
-        </label>
-<input accept="image/jpeg,image/png,image/webp" data-image-preview="preview-imagem" id="imagem" name="imagem" required="" type="file"/>
-</div>
-<img alt="Prévia do arquivo selecionado" class="preview-photo" hidden="" id="preview-imagem"/>
 <div class="field">
 <label for="preco">
          Preço (R$) *
         </label>
-<input id="preco" min="0" name="preco" required="" step="0.01" type="number"/>
+<input id="preco" min="0" name="price" required="" step="0.01" type="number"/>
 </div>
 <div class="field">
 <label for="duracao_minutos">
          Duração (minutos) *
         </label>
-<input id="duracao_minutos" max="240" min="1" name="duracao_minutos" required="" step="1" type="number" value="60"/>
+<input id="duracao_minutos" max="240" min="1" name="duration" required="" step="1" type="number" value="60"/>
 </div>
-<label class="check">
-<input checked="" name="ativo" type="checkbox" value="1"/>
-        Registro ativo
-       </label>
 </div>
 <div class="notice" data-form-result="" hidden="" role="status" tabindex="-1">
 </div>

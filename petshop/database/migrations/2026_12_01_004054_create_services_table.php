@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->default('');
             $table->text('description')->nullable()->default(null);
             $table->float('price',4)->default(0.0000);
+            $table->integer('duration')->default(0);
             $table->boolean('is_deleted')->default(false);
             $table->timestamps();
         });

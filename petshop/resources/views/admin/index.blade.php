@@ -80,7 +80,7 @@
         Clientes cadastrados
        </span>
 <strong>
-        1
+        {{ $clientesCount }}
        </strong>
 </div>
 <div class="surface stat">
@@ -100,7 +100,7 @@
         Animais cadastrados
        </span>
 <strong>
-        2
+        {{ $animaisCount }}
        </strong>
 </div>
 <div class="surface stat">
@@ -128,7 +128,7 @@
         Serviços disponíveis
        </span>
 <strong>
-        4
+        {{ $servicosCount }}
        </strong>
 </div>
 </div>

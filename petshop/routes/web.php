@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PetController;
+use App\Http\Controllers\ServicesController;
 
 /*
 ===================================================================================
@@ -36,16 +37,21 @@ ROTAS DO CLIENTE
 ================================================================================
 */
 Route::prefix('cliente')->name('cliente.')->group(function () {
-    Route::get('/', function () {return view('cliente/index');})->name('index');
+    Route::get('/',[ClienteController::class, 'index'])->name('index');
     //[AREA DO CLIENTE - AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
-        Route::get('/detalhes', function () {return view('cliente/agendamento_detalhes');})->name('detalhes');
+        Route::get('/detalhes', function () {return view('cliente/agendamento-detalhes');})->name('detalhes');
         Route::get('/', function () {return view('cliente/agendamentos');})->name('index');
         Route::get('/agendar', function () {return view('cliente/agendar');})->name('agendar');
         Route::get('/reagendar', function () {return view('cliente/reagendar');})->name('reagendar');
     });
     //[AREA DO CLIENTE - PETS]
     Route::prefix('pets')->name('pets.')->group(function () {
+        Route::get('/detalhes/{pet}', [PetController::class, 'show'])->whereNumber('pet')->name('detalhes');
+        Route::get('/editar/{pet}', [PetController::class, 'editar'])->whereNumber('pet')->name('editar');
+        Route::put('/editar/{pet}', [PetController::class, 'update'])->whereNumber('pet')->name('update');
+        Route::delete('/{pet}', [PetController::class, 'destroy'])->whereNumber('pet')->name('destroy');
+
         Route::get('/detalhes', function () {return view('cliente/pet-detalhes');})->name('detalhes');
         Route::get('/editar', function () {return view('cliente/pet-editar');})->name('editar');
         Route::get('/novo', function () {return view('cliente/pet-novo');})->name('novo');
@@ -59,7 +65,7 @@ ROTAS DO FUNCIONARIO/ADMIN
 ================================================================================
 */
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {return view('admin/index');})->name('index');
+    Route::get('/', [AdminController::class, 'index'])->name('index');
 
     //[AGENDAMENTOS]
     Route::prefix('agendamentos')->name('agendamentos.')->group(function () {
@@ -69,21 +75,24 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     //[ANIMAIS]
     Route::prefix('animais')->name('animais.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/animal-detalhes');})->name('detalhes');
-        Route::get('/', function () {return view('admin/animais');})->name('index');
+        Route::get('/{pet}', [AdminController::class, 'DetalhesPet'])->whereNumber('pet')->name('detalhes');
+        Route::get('/', [AdminController::class, 'ListarAnimais'])->name('index');
     });
 
     //[CLIENTES]
     Route::prefix('clientes')->name('clientes.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/cliente-detalhes');})->name('detalhes');
-        Route::get('/', function () {return view('admin/clientes');})->name('index');
+        Route::get('/{cliente}', [AdminController::class, 'DetalhesCliente'])->whereNumber('cliente')->name('detalhes');
+        Route::get('/', [AdminController::class, 'ListarClientes'])->name('index');
     });
 
     //[SERVICOS]
     Route::prefix('servicos')->name('servicos.')->group(function () {
-        Route::get('/detalhes', function () {return view('admin/servicos/detalhes');})->name('detalhes');
         Route::get('/novo', function () {return view('admin/servicos/novo');})->name('novo');
-        Route::get('/editar', function () {return view('admin/servicos/editar');})->name('editar');
-        Route::get('/', function () {return view('admin/servicos/servicos');})->name('index');
+        Route::post('/novo', [ServicesController::class, 'store'])->name('store');
+        Route::get('/', [ServicesController::class, 'index'])->name('index');
+        Route::get('/detalhes/{service}', [ServicesController::class, 'show'])->whereNumber('service')->name('detalhes');
+        Route::get('/editar/{service}', [ServicesController::class, 'editar'])->whereNumber('service')->name('editar');
+        Route::put('/editar/{service}', [ServicesController::class, 'update'])->whereNumber('service')->name('update');
+        Route::delete('/{service}', [ServicesController::class, 'destroy'])->whereNumber('service')->name('destroy');
     });
 });

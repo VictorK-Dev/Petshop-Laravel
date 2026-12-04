@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Service extends Model
+class Services extends Model
 {
     protected $table = 'services';
 
@@ -13,6 +13,7 @@ class Service extends Model
         'name',
         'description',
         'price',
+        'duration',
         'is_deleted',
     ];
 
@@ -20,8 +21,9 @@ class Service extends Model
     {
         return [
             'name' => 'string',
-            'description' => 'text',
+            'description' => 'string',
             'price'=> 'float',
+            'duration' => 'integer',
             'is_deleted' => 'boolean',
         ];
     }
