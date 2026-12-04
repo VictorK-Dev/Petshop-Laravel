@@ -29,7 +29,7 @@
                     @elseif (session('status'))
                         {{ session('status') }}
                     @else
-                        Seja Bem Vindo ao PetSpace
+                        Seja Bem Vindo ao PetSpace.
                     @endif
                 </p>
                 <div class="page-heading">

@@ -64,7 +64,7 @@ class PetController extends Controller
             'age' => $age,
             'sex' => $validated['sex'],
             'weight' => $validated['weight'],
-            'observations' => $validated['observations'],
+            'observations' => $validated['observations'] ?? 'Não possui Observações.',
             'client_id' => $clienteId,
         ]);
 

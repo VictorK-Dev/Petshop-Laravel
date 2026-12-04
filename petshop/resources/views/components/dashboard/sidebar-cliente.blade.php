@@ -58,14 +58,17 @@
 <path d="M13 4h7v7m0-7-10 10M10 5H5v14h14v-5">
 </path>
 </svg>
-      Voltar ao site
-     </a>
-<button data-preview-action="O logout depende da sessão Laravel." type="button">
-<svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
-<path d="M10 4H4v16h6m4-12 4 4-4 4m-5-4h11">
-</path>
-</svg>
-      Sair
-     </button>
+Voltar ao site
+</a>
+            <form action="{{ route('cliente.logout') }}" method="POST">
+                @csrf
+                <button  type="submit">
+                    <svg aria-hidden="true" class="icon" viewbox="0 0 24 24">
+                        <path d="M10 4H4v16h6m4-12 4 4-4 4m-5-4h11"></path>
+                    </svg>
+                    Sair
+                </button>
+            </form>
 </nav>
 </aside>
+
